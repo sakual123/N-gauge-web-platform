@@ -16,6 +16,8 @@ V14 adds 19 classic/historic presets, 34 products and seven recipes. Theme filte
 
 Open 我的车库 (My garage) at the top left of the board to log a model’s purchase date, price and currency as well as each running session’s time, optional duration and notes. Each train shows its latest run and total sessions. The garage is stored in this browser with its own JSON export and merge import.
 
+Open 买卖记录 from My Garage to track orders and sales. See the [local SQLite and backup guide](docs/COLLECTION.zh-CN.md).
+
 ## Features
 
 - **Two model platforms and four departures:** platform 1 is the outer R315 loop; platform 2 is the inner R282 loop. Each has a first and next departure.

@@ -2,6 +2,7 @@
   'use strict';
 
   const store = window.RAIL_GARAGE;
+  const collection = window.RAIL_COLLECTION;
   const get = id => document.getElementById(id);
   const trainDialog = get('train-dialog');
   const runDialog = get('run-dialog');
@@ -17,6 +18,8 @@
     year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23'
   });
   let data = store.envelope([]);
+  let linkedTrades = [];
+  let readVersion = 0;
   let editing = null;
   let pendingImport = null;
   let importRequest = 0;
@@ -51,14 +54,22 @@
     return train;
   }
 
-  function write(change, success) {
-    data = store.update(localStorage, change);
+  function takeSnapshot(snapshot) {
+    data = snapshot.garage;
+    linkedTrades = snapshot.trades;
+  }
+
+  async function write(change, success) {
+    readVersion++;
+    const saved = await collection.update(current => change(current.garage));
+    readVersion++;
+    takeSnapshot(saved);
     render();
     message(success);
   }
 
-  function changeOrReport(change, success) {
-    try { write(change, success); }
+  async function changeOrReport(change, success) {
+    try { await write(change, success); }
     catch (error) { message(explain(error), true); }
   }
 
@@ -128,15 +139,21 @@
 
   function trainCard(train) {
     const card = node('article', '', 'train-card');
+    card.id = 'train-' + train.id;
     const head = node('div', '', 'train-head');
     const title = node('div');
     title.append(node('h2', train.name));
     if (train.sku) title.append(node('p', '品号 ' + train.sku, 'sku'));
+    const trade = linkedTrades.find(item => item.garageId === train.id);
+    if (trade) title.append(node('p', collection.statuses[trade.status], 'sku'));
     const actions = node('div', '', 'actions');
     actions.append(
       button('记录跑车', () => editRun(train), 'primary'),
       button('编辑购车', () => editTrain(train))
     );
+    const ledger = node('a', '买卖记录');
+    ledger.href = 'trades.html?train=' + encodeURIComponent(train.id);
+    actions.append(ledger);
     head.append(title, actions);
     const metadata = node('dl', '', 'train-meta');
     const price = train.price === null ? '未填写' :
@@ -188,14 +205,17 @@
   }
 
   function submit(form, dialog, action) {
-    form.addEventListener('submit', event => {
+    form.addEventListener('submit', async event => {
       event.preventDefault();
+      const submit = form.querySelector('[type=submit]');
+      if (submit.disabled) return;
+      submit.disabled = true;
       try {
-        action(new FormData(form));
+        await action(new FormData(form));
         dialog.close();
       } catch (error) {
         form.querySelector('.form-status').textContent = explain(error);
-      }
+      } finally { submit.disabled = false; }
     });
   }
 
@@ -211,9 +231,11 @@
       currency: fields.get('currency'),
       note: fields.get('note').trim()
     };
-    write(current => {
-      if (editing) Object.assign(lookup(current, editing.trainId), values);
-      else current.trains.unshift({ id: newId(), ...values, runs: [] });
+    const trainId = editing?.trainId;
+    const id = trainId || newId();
+    return write(current => {
+      if (trainId) Object.assign(lookup(current, id), values);
+      else current.trains.unshift({ id, ...values, runs: [] });
     }, '已保存购车记录。');
   });
 
@@ -226,7 +248,7 @@
       note: fields.get('note').trim()
     };
     openHistory.add(trainId);
-    write(current => {
+    return write(current => {
       const train = lookup(current, trainId);
       if (!runId) train.runs.push({ id: newId(), ...values });
       else {
@@ -237,17 +259,10 @@
     }, '已保存跑车记录。');
   });
 
-  get('export-garage').addEventListener('click', () => {
+  get('export-garage').addEventListener('click', async () => {
     try {
-      const saved = store.read(localStorage);
-      const url = URL.createObjectURL(new Blob([JSON.stringify(saved)], { type: 'application/json' }));
-      const download = node('a');
-      download.href = url;
-      download.download = 'model-station-garage-' + store.localInput().slice(0, 10) + '.json';
-      document.body.append(download);
-      download.click();
-      download.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 30000);
+      const saved = (await collection.load()).data.garage;
+      collection.download(saved, 'model-station-garage');
       message('车库备份已生成。');
     } catch (error) { message(explain(error), true); }
   });
@@ -272,23 +287,35 @@
     }
   });
   submit(get('import-form'), importDialog, () => {
-    write(current => store.merge(current, pendingImport), '车库备份已合并。');
+    const incoming = pendingImport;
+    return write(current => store.merge(current, incoming), '车库备份已合并。');
   });
   importDialog.addEventListener('close', () => { pendingImport = null; });
   document.querySelectorAll('[data-cancel]').forEach(el => el.addEventListener('click', () => el.closest('dialog').close()));
   get('add-train').addEventListener('click', () => editTrain());
   search.addEventListener('input', render);
 
-  function refresh() {
+  get('garage-storage').textContent = collection.local
+    ? '车库保存在本机 SQLite 数据库。买卖记录页可导出全部数据。'
+    : '车库保存在此浏览器。买卖记录页可导出全部数据。';
+
+  async function refresh() {
+    const ticket = ++readVersion;
     try {
-      data = store.read(localStorage);
+      const saved = (await collection.load()).data;
+      if (ticket !== readVersion) return;
+      takeSnapshot(saved);
       render();
+      const id = location.hash.slice(1);
+      if (id) get(id)?.scrollIntoView({ block: 'center' });
     } catch (error) {
-      render();
-      message('暂时无法读取此浏览器的车库。' + explain(error), true);
+      if (ticket === readVersion) message('暂时无法读取车库。' + explain(error), true);
     }
   }
-  window.addEventListener('storage', event => { if (event.key === store.key || event.key === null) refresh(); });
+  window.addEventListener('storage', event => {
+    if (event.key === store.key || event.key === collection.key || event.key === null) refresh();
+  });
+  window.addEventListener('focus', refresh);
   window.addEventListener('pageshow', event => { if (event.persisted) refresh(); });
   refresh();
 })();
