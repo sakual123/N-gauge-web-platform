@@ -1,0 +1,61 @@
+.trades-page {
+  color-scheme: light;
+  --background: #f5f6f8;
+  --panel: #fff;
+  --input: #f7f9fc;
+  --ink: #20232a;
+  --muted: #535d6d;
+  --line: #d9dee6;
+  --accent: #005bc5;
+}
+.trades-page h1, .trades-page h2, .trades-page button {
+  font-family: ui-rounded, "SF Pro Rounded", -apple-system, "PingFang SC", "Microsoft YaHei UI", system-ui, sans-serif;
+  font-weight: 700;
+}
+.trades-page .garage-header nav { gap: .9rem; }
+.trades-page .garage-intro { align-items: flex-start; }
+.trades-page .primary, .trades-page .primary:hover { color: #fff; border-radius: 999px; }
+.trades-page button { border-radius: 12px; }
+.storage-label {
+  display: inline-block;
+  background: #e8eff8;
+  color: #294866;
+  padding: .35rem .8rem;
+  border-radius: 999px;
+  font-size: .875rem;
+  font-weight: 650;
+}
+.trade-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(10rem, 1fr);
+  gap: .8rem;
+  margin-top: 1.3rem;
+}
+.trade-filters :is(input, select) { background: var(--panel); }
+.list-total, .message { margin: .75rem 0; font-size: .875rem; }
+.trades-page .train-card, .trades-page .empty { border-radius: 18px; }
+.trade-headline { display: flex; align-items: center; gap: .45rem .75rem; flex-wrap: wrap; }
+.trade-status {
+  border-radius: 999px;
+  padding: .2rem .65rem;
+  font-size: .8125rem;
+  font-weight: 700;
+  color: #65430d;
+  background: #fff0d5;
+}
+.trade-status[data-status="owned"] { color: #226046; background: #e3f4e9; }
+.trade-status[data-status="listed"], .trade-status[data-status="planned"] { color: #244f9b; background: #e8efff; }
+.trade-status[data-status="sold"] { color: #4d5667; background: #ebedf2; }
+.trades-page .trade-meta { display: grid; grid-template-columns: repeat(auto-fit, minmax(8.3rem, 1fr)); }
+.trade-meta dd { overflow-wrap: anywhere; }
+.trade-detail-body { padding-bottom: .6rem; }
+.trades-page dialog { width: min(38rem, calc(100% - 1.5rem)); border-radius: 20px; }
+.trades-page dialog::backdrop { background: #151e35a6; }
+.trades-page label { font-weight: 600; }
+.trades-page fieldset { min-width: 0; border: 1px solid var(--line); border-radius: 13px; padding: .75rem; }
+.trades-page legend { padding: 0 .35rem; font-weight: 700; }
+.trades-page :is([data-error], .form-status, .danger) { color: #a02932; }
+@media (max-width: 550px) {
+  .trade-filters { grid-template-columns: minmax(0, 1fr); }
+  .trades-page .form-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

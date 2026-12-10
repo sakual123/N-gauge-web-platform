@@ -8,13 +8,14 @@
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="garage.css?v=15">
   <script defer src="garage-store.js?v=15"></script>
-  <script defer src="garage.js?v=15"></script>
+  <script defer src="collection-store.js?v=17"></script>
+  <script defer src="garage.js?v=17"></script>
 </head>
 <body class="garage-page">
   <main class="garage">
     <header class="garage-header">
       <a href="index.html" class="garage-home">模型駅 <span>返回站台</span></a>
-      <a href="nscale-models.html">查找模型品号</a>
+      <nav class="actions" aria-label="模型收藏"><a href="trades.html">买卖记录</a><a href="nscale-models.html">查找模型品号</a></nav>
     </header>
     <section class="garage-intro" aria-labelledby="garage-title">
       <div>
@@ -38,7 +39,7 @@
       <div id="train-list"></div>
     </section>
     <footer class="garage-footer">
-      <p>记录保存在此浏览器。可导出备份，换设备时再导入。</p>
+      <p id="garage-storage">可导出备份，换设备时再导入。</p>
       <div class="actions">
         <button type="button" id="export-garage">导出备份</button>
         <button type="button" id="import-garage">导入备份</button>
