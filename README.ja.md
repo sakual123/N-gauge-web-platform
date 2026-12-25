@@ -2,11 +2,13 @@
 
 [简体中文](README.md) · **日本語** · [English](README.en.md)
 
-[デモ](https://n-gauge-platform-board.clear-seal-8717.chatgpt.site/) · [ローカル導入ガイド](docs/DEPLOYMENT.ja.md) · [構成](docs/ARCHITECTURE.md) · [MIT ライセンス](LICENSE)
+[デモ](https://sakual123.github.io/N-gauge-web-platform/) · [ローカル導入ガイド](docs/DEPLOYMENT.ja.md) · [構成](docs/ARCHITECTURE.md) · [MIT ライセンス](LICENSE)
 
 N ゲージのレイアウトや iPad に表示する、日本の鉄道駅の発車標シミュレーターです。JR 東日本風の表示を基本に、私鉄や特別な列車の種別・ブランド・設備表示を個別に設定できます。HTML / CSS / JavaScript のみで動作し、フレームワークやフロントエンド依存パッケージは不要です。
 
-![iPad 横画面のプレビュー](docs/images/v13-shikoku-landscape.jpg)
+[鉄道路線図](https://sakual123.github.io/N-gauge-web-platform/map.html) · 車庫が空でもサンプル路線を閲覧できます。駅を選ぶと停車情報が表示され、車両を外回り・内回りに割り当てられます。車庫では編成両数の変更や走行記録の管理、統計の確認ができます。オンライン版の記録はブラウザ内に保存されるため、端末を変更する前にバックアップをエクスポートしてください。
+
+![iPad 横画面のプレビュー](docs/images/station-board.jpg)
 
 
 V13では四国を追加。しおかぜ・いしづち・南風・しまんと・宇和海・あしずり・うずしお・マリンライナーの10プリセット、指定日参照154件を収録しました。同じ列車名の参照時刻は当日の形式運用を保証しません。5000系を含まないマリンライナー2号は除外。製品資料18件を追加し、5件を予告品として明記。設定画面と模型目録の大きな文字表示は端末ごとに保存され、列車設定バックアップには含まれません。[V13調査記録](docs/NSCALE-V13-RESEARCH.md)も参照してください。

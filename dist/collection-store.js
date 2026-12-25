@@ -62,9 +62,26 @@
     catch { throw new Error('连不上本机数据库服务。请先启动「启动模型车库.cmd」。'); }
   }
 
+  // Older fleet editors kept formation adjustments in a separate browser key.
+  function withFormations(data) {
+    let legacy;
+    try { legacy = JSON.parse(localStorage.getItem('n-gauge-fleet-meta-v1')); }
+    catch { return data; }
+    if (!legacy) return data;
+    for (const train of data.garage.trains) {
+      const old = legacy[train.id];
+      if (!old || train.formation) continue;
+      const validCars = Number.isInteger(old.cars) && old.cars >= 1 && old.cars <= 30;
+      if (validCars || typeof old.combinedBasic === 'boolean') {
+        train.formation = { cars: validCars ? old.cars : null, combinedBasic: old.combinedBasic === true };
+      }
+    }
+    return data;
+  }
+
   function loadBrowser() {
     const saved = localStorage.getItem(key);
-    return saved ? parse(saved) : snapshot(garage.read(localStorage));
+    return withFormations(saved ? parse(saved) : snapshot(garage.read(localStorage)));
   }
 
   async function load() {
@@ -72,7 +89,7 @@
     const response = await request();
     if (!response.ok) throw new Error('本机数据库暂时无法读取。');
     const { revision, data } = await response.json();
-    return { revision, data: parse(JSON.stringify(data)) };
+    return { revision, data: withFormations(parse(JSON.stringify(data))) };
   }
 
   async function update(change) {

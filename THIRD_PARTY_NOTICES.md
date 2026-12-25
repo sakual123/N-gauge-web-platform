@@ -21,3 +21,8 @@ owned by railway operators or other rights holders.
 ## N-scale product references · V9
 
 Manufacturer names, product numbers and model identities are referenced for identification. Product titles and facts are attributed through links in `data/nscale-products.json` and the in-app directory. KATO, TOMIX, MICRO ACE, Popondetta, GREENMAX, MODEMO, TOMYTEC and ONE MILE names and marks belong to their respective owners. Product photographs and extended manufacturer descriptions are not bundled. The source-code MIT license does not grant rights to third-party marks or referenced material.
+
+
+## Map geometry
+
+The simplified prefecture boundaries in `dist/japan-geo.js` are derived from [Natural Earth, Admin 1, 1:10m](https://www.naturalearthdata.com/) (public domain).

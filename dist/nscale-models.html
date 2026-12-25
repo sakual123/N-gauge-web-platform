@@ -2,15 +2,42 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#131c1d"><meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0a1018"><meta name="color-scheme" content="dark">
   <title>N 比例车型目录 · 模型駅</title><meta name="description" content="按地区、线路、厂家查找日本N比例铁路模型品号，区分完成品、静态模型、套件及基本增结编组。">
-  <link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="nscale.css?v=14-final3"><link rel="stylesheet" href="formation-guide.css?v=14-final3"><link rel="stylesheet" href="catalogue.css?v=14-final3"><link rel="stylesheet" href="reading.css?v=14-final3">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app-shell.css?v=19">
+  <link rel="stylesheet" href="nscale.css?v=19">
+  <link rel="stylesheet" href="formation-guide.css?v=19">
+  <link rel="stylesheet" href="catalogue.css?v=19">
+  <link rel="stylesheet" href="reading.css?v=14-final3">
 </head>
-<body class="catalogue-page">
-  <div class="catalogue-shell">
-    <header class="catalogue-header"><a class="catalogue-wordmark" href="index.html"><span class="catalogue-mark">N</span><span>模型駅<small>MODEL STATION</small></span></a><nav class="catalogue-header-actions" aria-label="目录操作"><button class="reading-toggle" type="button" data-reading-control aria-pressed="false">大字阅读</button><a class="catalogue-back" href="index.html">← 返回站台</a></nav></header>
+<body class="app-page catalogue-page">
+  <header class="site-header">
+    <a class="site-brand" href="index.html">
+      <span class="brand-mark">JR</span>
+      <span><strong>模型駅</strong><small>N-SCALE DIRECTORY</small></span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="index.html">站台屏</a>
+      <a href="garage.html">我的车库</a>
+      <a href="map.html">日本线路图</a>
+      <a href="garage.html#analytics">车辆统计</a>
+      <a href="trades.html">买卖记录</a>
+      <a href="nscale-models.html" class="active" aria-current="page">品号目录</a>
+    </nav>
+  </header>
+  <div class="app-container catalogue-shell">
     <main>
-      <div class="catalogue-title"><div><p class="catalogue-eyebrow">N GAUGE / MODEL DIRECTORY</p><h1>对应N比例车型</h1><p>从站台上的列车，找到桌上的模型。</p></div><span class="catalogue-scale" aria-hidden="true">N<span>GAUGE</span></span></div>
+      <section class="page-hero">
+        <div class="hero-copy">
+          <p class="hero-eyebrow">N GAUGE / 1:150 MODEL DIRECTORY</p>
+          <h1>对应 N 比例车型品号目录</h1>
+          <p class="hero-desc">按日本地区、铁路线路、模型厂商与最小曲线半径快速查询官方品号与基本/增结编组搭配。</p>
+        </div>
+        <div class="hero-actions">
+          <button class="reading-toggle btn-outline" type="button" data-reading-control aria-pressed="false">切换大字阅读</button>
+        </div>
+      </section>
       <div class="catalogue-stats" id="catalogue-stats" aria-label="产品资料概览"></div>
       <section class="catalogue-search" aria-label="筛选模型资料">
         <label class="search-caption" for="search">车名、系列、厂家或品号</label>

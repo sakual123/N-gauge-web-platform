@@ -2,28 +2,42 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#f5f6f8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a1018">
   <title>买卖记录 · 模型駅</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="garage.css?v=15">
-  <link rel="stylesheet" href="trades.css?v=17">
-  <script defer src="garage-store.js?v=15"></script>
-  <script defer src="collection-store.js?v=17"></script>
+  <link rel="stylesheet" href="app-shell.css?v=19">
+  <link rel="stylesheet" href="garage.css?v=19">
+  <link rel="stylesheet" href="trades.css?v=19">
+  <script defer src="garage-store.js?v=20"></script>
+  <script defer src="collection-store.js?v=20"></script>
   <script defer src="trades.js?v=17"></script>
 </head>
-<body class="trades-page">
-  <main class="garage">
-    <header class="garage-header">
-      <a href="index.html" class="garage-home">模型駅 <span>返回站台</span></a>
-      <nav class="actions" aria-label="模型收藏">
-        <a href="garage.html">我的车库</a>
-        <a href="nscale-models.html">查找模型品号</a>
-      </nav>
-    </header>
-    <section class="garage-intro">
-      <div><h1>买卖记录</h1><p>从预订、取车到出售，查找每列模型车的款项和去向。</p></div>
-      <button type="button" class="primary" id="add-trade">添加记录</button>
+<body class="app-page trades-page">
+  <header class="site-header">
+    <a class="site-brand" href="index.html">
+      <span class="brand-mark">JR</span>
+      <span><strong>模型駅</strong><small>TRADE LEDGER</small></span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="index.html">站台屏</a>
+      <a href="garage.html">我的车库</a>
+      <a href="map.html">日本线路图</a>
+      <a href="garage.html#analytics">车辆统计</a>
+      <a href="trades.html" class="active" aria-current="page">买卖记录</a>
+      <a href="nscale-models.html">品号目录</a>
+    </nav>
+  </header>
+  <main class="app-container garage">
+    <section class="page-hero">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">ACQUISITION &amp; RESALE LEDGER</p>
+        <h1>买卖记录</h1>
+        <p class="hero-desc">从预订、全款待取到入库或闲鱼出清，完整追踪每列模型车的款项与去向。</p>
+      </div>
+      <div class="hero-actions">
+        <button type="button" class="primary" id="add-trade">＋ 添加记录</button>
+      </div>
     </section>
     <p class="storage-label" id="trade-storage"></p>
     <div class="trade-filters">
@@ -45,13 +59,13 @@
   <dialog id="trade-dialog" aria-labelledby="trade-title">
     <form id="trade-form">
       <h2 id="trade-title">添加记录</h2>
-      <label>车名<input name="name" maxlength="100" required autofocus placeholder="例如 789系 超级白鸟"></label>
+      <label>车名<input name="name" maxlength="100" required autofocus placeholder="例如 TOMIX 185系 踊り子 基本A 5両"></label>
       <div class="form-grid">
         <label>状态<select name="status" id="trade-status"></select></label>
-        <label>品号<input name="sku" maxlength="60" placeholder="选填"></label>
+        <label>品号<input name="sku" maxlength="60" placeholder="例如 98566"></label>
       </div>
       <label>当前位置或去向<input name="location" maxlength="120" placeholder="例如 日本店铺待取、家中车柜、已寄给买家"></label>
-      <label>商家、渠道或订单号<input name="channel" maxlength="120" placeholder="例如 日本店铺、闲鱼订单号"></label>
+      <label>商家、渠道或订单号<input name="channel" maxlength="120" placeholder="例如 日本煤炉、日拍、闲鱼订单号"></label>
       <fieldset>
         <legend>买入</legend>
         <div class="form-grid">

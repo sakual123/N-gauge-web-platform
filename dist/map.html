@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a1018">
+  <title>日本铁路线路图 · 模型駅</title>
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="map.css?v=20">
+  <script defer src="japan-geo.js?v=20"></script>
+  <script defer src="garage-store.js?v=20"></script>
+  <script defer src="collection-store.js?v=20"></script>
+  <script defer src="fleet-atlas-data.js?v=20"></script>
+  <script defer src="map.js?v=20"></script>
+</head>
+<body class="app-page map-page">
+  <header class="site-header">
+    <a class="site-brand" href="index.html">
+      <span class="brand-mark">JR</span>
+      <span><strong>模型駅</strong><small>JAPAN FLEET ATLAS</small></span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="index.html">站台屏</a>
+      <a href="garage.html">我的车库</a>
+      <a href="map.html" class="active" aria-current="page">日本线路图</a>
+      <a href="garage.html#analytics">车辆统计</a>
+      <a href="trades.html">买卖记录</a>
+      <a href="nscale-models.html">品号目录</a>
+    </nav>
+  </header>
+
+  <main class="atlas-shell">
+    <section class="atlas-stage" aria-label="日本铁路交互地图">
+      <div class="map-toolbar">
+        <div class="filter-group" id="company-filters" role="group" aria-label="按铁路公司筛选"></div>
+        <div class="filter-group" id="category-filters" role="group" aria-label="按车种筛选"></div>
+      </div>
+
+      <div class="map-viewport" id="map-viewport">
+        <svg id="japan-map" viewBox="0 0 1000 1060" preserveAspectRatio="xMidYMid meet" role="img" aria-label="车库列车运行线路示意图"></svg>
+
+        <div class="region-presets" role="group" aria-label="快捷区域缩放">
+          <button type="button" data-region="all" class="active">日本全域</button>
+          <button type="button" data-region="hokkaido">青函</button>
+          <button type="button" data-region="kanto">关东・伊豆</button>
+          <button type="button" data-region="kansai">近畿</button>
+          <button type="button" data-region="chugoku">山阳・山阴</button>
+        </div>
+
+        <button type="button" id="diagram-switch" aria-pressed="false" aria-controls="diagram-panel">线路示意图</button>
+        <div id="diagram-panel" aria-label="各线路代表站" hidden></div>
+
+        <div class="zoom-controls" role="group" aria-label="地图缩放控制">
+          <button type="button" id="zoom-in" title="放大" aria-label="放大">＋</button>
+          <button type="button" id="zoom-out" title="缩小" aria-label="缩小">－</button>
+          <button type="button" id="zoom-reset" title="重置视图" aria-label="重置视图">↺</button>
+        </div>
+
+        <nav id="line-index" aria-label="按线路查看车库"></nav>
+        <div class="map-key" aria-hidden="true">
+          <span><i></i>主要站</span><span><i></i>沿线站</span>
+        </div>
+        <div class="map-scale" aria-hidden="true"><span id="scale-value"></span></div>
+        <div class="map-tooltip" id="map-tooltip" hidden></div>
+      </div>
+    </section>
+
+    <aside class="atlas-sidebar" aria-label="线路与车辆档案">
+      <h1>日本线路图</h1>
+      <label class="sample-toggle"><input type="checkbox" id="show-examples"> 浏览全部示例线路</label>
+      <div class="sidebar-summary" id="sidebar-summary"></div>
+      <section class="dossier-panel" id="dossier-panel" aria-live="polite"></section>
+      <div class="roster-header">
+        <h2 id="roster-title">车库列车</h2>
+        <span id="roster-count"></span>
+      </div>
+      <input id="route-search" type="search" placeholder="搜索车名、车站、线路或品号" aria-label="搜索车名、车站、线路或品号">
+      <div class="roster-list" id="roster-list"></div>
+    </aside>
+  </main>
+</body>
+</html>

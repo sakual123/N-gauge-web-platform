@@ -10,6 +10,7 @@ import os
 from pathlib import Path
 import sqlite3
 import threading
+import webbrowser
 from urllib.parse import urlsplit
 
 PORT = 8790
@@ -154,6 +155,7 @@ class Handler(SimpleHTTPRequestHandler):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--db", type=Path, default=default_database(), help="SQLite file outside the repository")
+    parser.add_argument("--open", action="store_true", help="Open the local station board in the default browser")
     args = parser.parse_args()
     path = args.db.resolve()
     if path.is_relative_to(ROOT.parent):
@@ -161,6 +163,8 @@ def main():
     collection = Collection(path)
     with ThreadingHTTPServer(("127.0.0.1", PORT), partial(Handler, collection=collection)) as server:
         print(f"Model Station: http://127.0.0.1:{PORT}/trades.html\nDatabase: {path}", flush=True)
+        if args.open:
+            webbrowser.open(f"http://127.0.0.1:{PORT}/")
         server.serve_forever()
 
 

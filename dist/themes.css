@@ -1,38 +1,371 @@
-/* Whole-board arrangements. Model platforms and service brands remain independent. */
-.board[data-theme] .column-head,.board[data-theme] .departure{grid-template-columns:var(--theme-columns);grid-template-areas:var(--theme-areas)}
-.type-cell,[data-column="type"]{grid-area:type}.train-cell,[data-column="train"]{grid-area:train}.time-cell,[data-column="time"]{grid-area:time}.destination-cell,[data-column="destination"]{grid-area:destination}.cars-cell,[data-column="cars"]{grid-area:cars}.track-cell,[data-column="track"]{grid-area:track}
-.board[data-theme] .masthead{background:var(--theme-header);border-top-color:var(--theme-accent)}
-.board[data-theme] .column-head{background:var(--theme-column-bg);color:var(--theme-column-ink)}
-.board[data-theme] .column-head .en{color:inherit;opacity:.75}
-.board[data-theme] .jr-mark{color:var(--theme-accent);font-size:16px;font-style:normal;letter-spacing:0}
-.board[data-theme="jreast"] .jr-mark{color:#9cd77a;font-size:20px;font-style:italic}
-.board[data-theme="jrwest"] .masthead{border-top-width:10px}.board[data-theme="jrwest"] .board-title{font-weight:600}.board[data-theme="jrwest"] .departure-time{color:#f6e890}.board[data-theme="jrwest"] .destination-jp{font-weight:600}.board[data-theme="jrwest"] .track-hero{border-left:1px solid #66819b;padding-left:22px}
-.board[data-theme="jrtokai"] .masthead{border-top-width:9px}.board[data-theme="jrtokai"] .train-cell{border-left:4px solid #f58429}.board[data-theme="jrtokai"] .train-name{font-weight:600}.board[data-theme="jrtokai"] .departure-time{color:#fff1b8}.board[data-theme="jrtokai"] .track-number{color:#ffab53}
-.board[data-theme="jrhokkaido"] .departure-time{color:#eae789}.board[data-theme="jrhokkaido"] .type-badge{border-width:0;border-radius:3px}.board[data-theme="jrhokkaido"] .masthead{border-left:12px solid #80b64b}
-.board[data-theme="jrkyushu"] .masthead{border-top-width:0;border-left:12px solid #d72636}.board[data-theme="jrkyushu"] .departure-time{color:#f3d990}.board[data-theme="jrkyushu"] .column-head{border-bottom:3px solid #d72636}
-.board[data-theme="jrshikoku"] .masthead{border-top-width:9px}.board[data-theme="jrshikoku"] .destination-jp{color:#f1f3dc}.board[data-theme="jrshikoku"] .track-number{color:#91cfee}
-.board[data-theme="kintetsu"] .masthead{color:#173150;border-top-width:9px}.board[data-theme="kintetsu"] .topline,.board[data-theme="kintetsu"] .header-route-en,.board[data-theme="kintetsu"] .loop-label,.board[data-theme="kintetsu"] .station-name{color:#29445b}.board[data-theme="kintetsu"] .track-hero{order:-1;margin-right:22px;padding-right:20px;border-right:2px solid #9eaaaf}.board[data-theme="kintetsu"] .track-number{color:#ffdf79}.board[data-theme="kintetsu"] .departure-time{color:#ffb34c}.board[data-theme="kintetsu"] .type-badge{border:2px solid #e4e9ef}.board[data-theme="kintetsu"] .departure{border-bottom:3px solid #5f6970}
-.board[data-theme="hankyu"] .type-badge{border-radius:2px}.board[data-theme="hankyu"] .masthead{border-top:0;border-bottom:6px solid #b28a65}.board[data-theme="hankyu"] .departure{border-bottom:3px solid #e8ddd1}.board[data-theme="hankyu"] .destination-jp{font-weight:600}.board[data-theme="hankyu"] .track-number{color:#f6e4c7}
-.board[data-theme="keihan"] .masthead{border-top-width:0;border-bottom:6px solid #5cafa0}.board[data-theme="keihan"] .track-hero{order:-1;margin-right:16px}.board[data-theme="keihan"] .departure-time{color:#fff4a7}.board[data-theme="keihan"] .type-badge[data-type="特急"]{background:#bf273a}
-.board[data-theme="nankai"] .masthead{border-top-width:8px}.board[data-theme="nankai"] .departure-time{color:#f3dc83}.board[data-theme="nankai"] .track-number{color:#89cfe7}.board[data-theme="nankai"] .column-head{border-bottom:4px solid #4096b9}
-.board[data-theme="hanshin"] .masthead{border-top-width:8px}.board[data-theme="hanshin"] .departure-time{color:#ffe6a6}.board[data-theme="hanshin"] .column-head{border-bottom:4px solid #e6a646}
-.board[data-theme="tokyometro"] .masthead{border-top-width:0;border-left:12px solid #2bb5d7}.board[data-theme="tokyometro"] .departure{border-bottom:3px solid #344f5e}.board[data-theme="tokyometro"] .type-badge{background:#173b4f;border-color:#76b4cf}.board[data-theme="tokyometro"] .destination-jp{font-weight:600}
-/* Details retained from the cited operator/manufacturer examples. */
-.board[data-theme="jrwest"] .board-title{font-size:clamp(23px,2.7vw,34px)}
-.board[data-theme="jrtokai"] .masthead{border-top-width:4px}.board[data-theme="jrtokai"] .train-cell{border-left:0}.board[data-theme="jrtokai"] .departure-time,.board[data-theme="jrtokai"] .destination-jp{color:#79f45b}.board[data-theme="jrtokai"] .type-badge{background:transparent;border:0;color:#ff9b18}.board[data-theme="jrtokai"] .type-badge[data-type="普通"]{color:#79f45b}.board[data-theme="jrtokai"] .train-ticker{background:#101910}
-.board[data-theme="jrhokkaido"] .departure-time{color:#7cec77}.board[data-theme="jrshikoku"] .departure-time,.board[data-theme="jrshikoku"] .destination-jp{color:#f4dc7a}
-.board[data-theme="kintetsu"] .track-cell{background:#edf0f1;border:4px solid #111a22;color:#204d89}.board[data-theme="kintetsu"] .track-number,.board[data-theme="kintetsu"] .track-caption{color:#204d89}.board[data-theme="kintetsu"] .track-hero{order:0;margin-right:0;border:0}.board[data-theme="kintetsu"] .type-badge[data-type="普通"]{background:#1d4e9c}.board[data-theme="kintetsu"] .type-badge[data-type="区間準急"]{background:#318b4f}.board[data-theme="kintetsu"] .type-badge[data-type="急行"]{background:#d87524}
-.board[data-theme="hankyu"] .track-cell{background:#ece1ca;border:4px solid #251419}.board[data-theme="hankyu"] .track-number,.board[data-theme="hankyu"] .track-caption{color:#4c1227}
-.board[data-theme="keihan"] .departure{background:#0b3676;border:1px solid #abbdd2}.board[data-theme="keihan"] .cell{border-right:1px solid #7793b5}.board[data-theme="keihan"] .type-cell{background:#082651}.board[data-theme="keihan"] .track-cell{background:#f0f3e7}.board[data-theme="keihan"] .track-number,.board[data-theme="keihan"] .track-caption{color:#16396e}.board[data-theme="keihan"] .departure:after{display:none}
-.board[data-theme="keihan"] .column-head{border-inline:1px solid #abbdd2}
-.board[data-theme="nankai"] .type-cell{justify-content:flex-end}.board[data-theme="nankai"] .type-badge{min-height:38px;padding:2px}.board[data-theme="nankai"] .type-text{font-size:clamp(19px,2.4vw,32px)}.board[data-theme="nankai"] .track-cell{background:#9fcade;border:4px solid #112632}.board[data-theme="nankai"] .track-number,.board[data-theme="nankai"] .track-caption{color:#103b5e}
-.board[data-theme="hanshin"] .masthead{background:#d3d7d9;color:#1a334a;border-top:4px solid #3d8cc6}.board[data-theme="hanshin"] .topline,.board[data-theme="hanshin"] .station-name,.board[data-theme="hanshin"] .header-route-en,.board[data-theme="hanshin"] .loop-label{color:#264861}.board[data-theme="hanshin"] .departure-time,.board[data-theme="hanshin"] .destination-jp{color:#ffcd76}.board[data-theme="hanshin"] .track-cell{background:#155a94;border-radius:50%;margin:10px 3px}.board[data-theme="hanshin"] .track-number{color:#fff}
-.board[data-theme="kintetsu"] .masthead{color:#f2f5ed}.board[data-theme="kintetsu"] .topline,.board[data-theme="kintetsu"] .station-name,.board[data-theme="kintetsu"] .header-route-en,.board[data-theme="kintetsu"] .loop-label{color:#c9dce5}.board[data-theme="kintetsu"] .jr-mark{color:#a7cdf6}
-.board[data-theme] .track-number{font-size:clamp(32px,5.7vw,72px);line-height:.95}.board[data-theme] .track-caption{margin-top:2px;font-size:11px;line-height:1.1}.board[data-theme] .train-name{font-size:clamp(18px,2.65vw,36px)}
-.train-name.announcement-trigger{display:block;background:none;border:0;padding:0;margin:0;text-align:left;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer;max-width:100%}
-.announcement-hit{background:none;border:0;padding:0;margin:0;text-align:inherit;font:inherit;color:inherit;width:100%;cursor:pointer;min-width:0;flex:1}
-.announcement-hit:focus-visible{outline:2px solid #e8d79a;outline-offset:3px}.departure.announcing{box-shadow:inset 3px 0 var(--theme-accent,#7abe59)}
-.sound-trigger{position:fixed;top:7px;right:46px;z-index:11;background:#111b;border:1px solid #89978b55;color:#dce8d3;border-radius:50%;width:30px;height:30px;opacity:.5;font-size:16px}.sound-trigger:hover,.sound-trigger:focus-visible,.sound-trigger[data-ready="true"]{opacity:1}.sound-trigger[data-ready="true"]{color:#c8ed9c}
-.announcement-actions{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.announcement-preview{font-size:12px;line-height:1.7;color:#b9cbbc;white-space:pre-wrap;overflow-wrap:anywhere}.announcement-status{font-size:12px;color:#d5dfb0;line-height:1.6}.announcement-settings .control{min-height:44px}.announcement-settings input[type="range"]{width:100%}.row-announcement{margin:12px 0}.theme-note{font-size:12px;color:#a6bfb0;line-height:1.6}
-@media(max-width:599px){.board[data-theme] .jr-mark{font-size:12px}.board[data-theme] .track-hero{padding:0;margin-right:10px;border:0}.board[data-theme] .masthead{border-left-width:5px}.board[data-theme] .column-head>div{padding-inline:4px}.board[data-theme] .column-head .jp{font-size:11px}.board[data-theme] .column-head .en{font-size:8px}}
-.board[data-theme][data-mode="led"] .departure{background:#0e100b}.board[data-theme][data-mode="led"] .type-badge{background:transparent;border-color:transparent}.board[data-theme][data-mode="led"] .departure-time{color:#b1ed8c}.board[data-theme][data-mode="led"] .destination-jp{color:#ffd589}
+/* Whole-board operator themes modeled after real Japanese station signage hardware. */
+.board[data-theme] .column-head,
+.board[data-theme] .departure {
+  grid-template-columns: var(--theme-columns);
+  grid-template-areas: var(--theme-areas);
+}
+
+.type-cell, [data-column="type"] { grid-area: type; }
+.train-cell, [data-column="train"] { grid-area: train; }
+.time-cell, [data-column="time"] { grid-area: time; }
+.destination-cell, [data-column="destination"] { grid-area: destination; }
+.cars-cell, [data-column="cars"] { grid-area: cars; }
+.track-cell, [data-column="track"] { grid-area: track; }
+
+.board[data-theme] .masthead {
+
+  border-top-color: var(--theme-accent);
+}
+.board[data-theme] .column-head {
+
+  color: var(--theme-column-ink);
+}
+.board[data-theme] .column-head .en { color: inherit; opacity: 0.68; }
+.board[data-theme] .jr-mark { color: var(--theme-accent); font-size: 16px; font-style: normal; letter-spacing: 0.04em; }
+
+/* ---- JR EAST (Tokyo / Shinjuku ATOS LCD) ---- */
+.board[data-theme="jreast"] .masthead {
+  background: #25292b;
+  border-top: 5px solid #72b648;
+}
+.board[data-theme="jreast"] .jr-mark { color: #8be068; font-size: 20px; font-style: italic; }
+
+/* ---- JR WEST (Osaka / Shin-Osaka Full-Color LED & LCD) ---- */
+.board[data-theme="jrwest"] .masthead {
+  background: #0d1624;
+  border-top: 8px solid #0078d4;
+}
+.board[data-theme="jrwest"] .board-title { font-size: clamp(22px, 2.6vw, 35px); font-weight: 700; }
+.board[data-theme="jrwest"] .departure-time { color: #ffe478; }
+.board[data-theme="jrwest"] .destination-jp { font-weight: 700; color: #ffffff; }
+.board[data-theme="jrwest"] .track-hero {
+  border-color: rgba(65, 152, 230, 0.45);
+  background: #0c1c30;
+}
+.board[data-theme="jrwest"] .track-cell {
+  background: #0c1a2c;
+  border-left: 2px solid #1f5c9e;
+}
+.board[data-theme="jrwest"] .track-number { color: #7ac8ff; }
+
+/* ---- JR TOKAI (Nagoya Station LCD/LED) ---- */
+.board[data-theme="jrtokai"] .masthead {
+  background: #3c240c;
+  border-top: 6px solid #ff8c1a;
+}
+.board[data-theme="jrtokai"] .departure-time,
+.board[data-theme="jrtokai"] .destination-jp {
+  color: #79f55e;
+
+}
+.board[data-theme="jrtokai"] .type-badge {
+  background: rgba(25, 18, 10, 0.9);
+  border: 1px solid rgba(255, 155, 24, 0.45);
+  color: #ffaa2b;
+}
+.board[data-theme="jrtokai"] .type-badge[data-type="普通"] { color: #79f55e; border-color: rgba(121, 245, 94, 0.4); }
+.board[data-theme="jrtokai"] .track-number { color: #ffb352; }
+.board[data-theme="jrtokai"] .train-ticker { background: #0c140c; border-top-color: #ff8c1a; }
+
+/* ---- JR HOKKAIDO (Sapporo Station Deep Emerald Board) ---- */
+.board[data-theme="jrhokkaido"] .masthead {
+  background: #134229;
+  border-top: 6px solid #2ed47a;
+  border-left: 10px solid #48d678;
+}
+.board[data-theme="jrhokkaido"] .departure-time { color: #82f57d; }
+.board[data-theme="jrhokkaido"] .type-badge { border-radius: 4px; }
+.board[data-theme="jrhokkaido"] .track-cell { background: #091810; border-left: 2px solid #286e46; }
+.board[data-theme="jrhokkaido"] .track-number { color: #f6e788; }
+
+/* ---- JR KYUSHU (Hakata Crimson Rail LCD) ---- */
+.board[data-theme="jrkyushu"] .masthead {
+  background: #1f2228;
+  border-top-width: 0;
+  border-left: 10px solid #e02839;
+}
+.board[data-theme="jrkyushu"] .departure-time { color: #ffd97d; }
+.board[data-theme="jrkyushu"] .column-head { border-bottom: 3px solid #e02839; }
+
+/* ---- JR SHIKOKU (Takamatsu Board) ---- */
+.board[data-theme="jrshikoku"] .masthead {
+  background: #3c3a36;
+  border-top: 7px solid #2ec8be;
+}
+.board[data-theme="jrshikoku"] .departure-time,
+.board[data-theme="jrshikoku"] .destination-jp { color: #f8e27c; }
+.board[data-theme="jrshikoku"] .track-number { color: #82d6f4; }
+
+/* ---- KINTETSU (Tsuruhashi & Kawachi-Kokubu Real Station LCD) ---- */
+.board[data-theme="kintetsu"] .masthead {
+  background: #273445;
+  color: #f4f7fb;
+  border-top: 7px solid #2468c8;
+}
+.board[data-theme="kintetsu"] .topline,
+.board[data-theme="kintetsu"] .station-name,
+.board[data-theme="kintetsu"] .header-route-en { color: #cddce9; }
+.board[data-theme="kintetsu"] .jr-mark { color: #9ecbff; }
+.board[data-theme="kintetsu"] .departure-time {
+  color: #ffbc58;
+
+}
+.board[data-theme="kintetsu"] .type-badge {
+  border: 2px solid #edf2f7;
+
+}
+.board[data-theme="kintetsu"] .type-badge[data-type="普通"] { background: #1f58b0; }
+.board[data-theme="kintetsu"] .type-badge[data-type="区間準急"] { background: #2b8e50; }
+.board[data-theme="kintetsu"] .type-badge[data-type="急行"] { background: #e07622; }
+.board[data-theme="kintetsu"] .departure { border-bottom: 2px solid #35414f; }
+/* Signature bright white tile with bold cobalt blue track number from real Kintetsu stations */
+.board[data-theme="kintetsu"] .track-cell {
+  background: #f8fafc;
+  border: 4px solid #0b1118;
+
+  margin: 4px 5px;
+
+}
+.board[data-theme="kintetsu"] .track-number { color: #164488; text-shadow: none; }
+.board[data-theme="kintetsu"] .track-caption { color: #1d4e92; background: rgba(22, 68, 136, 0.1); }
+.board[data-theme="kintetsu"] .track-hero {
+  background: #f8fafc;
+  border-color: #ffffff;
+}
+.board[data-theme="kintetsu"] .hero-numbers,
+.board[data-theme="kintetsu"] .hero-aside { color: #143d7a; }
+.board[data-theme="kintetsu"] .hero-arrow { color: #d61b3a; }
+
+/* ---- HANKYU (Osaka-Umeda Maroon & Ivory Elegance) ---- */
+.board[data-theme="hankyu"] .masthead {
+  background: #4b1d2e;
+  border-top: 0;
+  border-bottom: 5px solid #c29a6e;
+}
+.board[data-theme="hankyu"] .departure { border-bottom: 2px solid #6e5a4b; }
+.board[data-theme="hankyu"] .track-cell {
+  background: #f2e8d5;
+  border: 4px solid #221017;
+
+  margin: 4px 5px;
+}
+.board[data-theme="hankyu"] .track-number { color: #54122b; }
+.board[data-theme="hankyu"] .track-caption { color: #54122b; background: rgba(84, 18, 43, 0.1); }
+
+/* ---- KEIHAN (Classic Cobalt Grid LCD) ---- */
+.board[data-theme="keihan"] .masthead {
+  background: #162463;
+  border-top-width: 0;
+  border-bottom: 5px solid #56bba8;
+}
+.board[data-theme="keihan"] .departure {
+  background: #0d3d85;
+  border: 1px solid #96b2d4;
+}
+.board[data-theme="keihan"] .cell { border-right: 1px solid rgba(154, 182, 214, 0.55); }
+.board[data-theme="keihan"] .type-cell { background: #072450; }
+.board[data-theme="keihan"] .track-cell { background: #f2f5eb; }
+.board[data-theme="keihan"] .track-number { color: #12366e; }
+.board[data-theme="keihan"] .track-caption { color: #12366e; background: rgba(18, 54, 110, 0.1); }
+.board[data-theme="keihan"] .departure-time { color: #fff4a3; }
+.board[data-theme="keihan"] .departure::after { display: none; }
+
+/* ---- NANKAI (Namba LCD) ---- */
+.board[data-theme="nankai"] .masthead {
+  background: #132236;
+  border-top: 7px solid #4ca6cf;
+}
+.board[data-theme="nankai"] .departure-time { color: #f6df82; }
+.board[data-theme="nankai"] .column-head { border-bottom: 3px solid #3c98c2; }
+.board[data-theme="nankai"] .track-cell {
+  background: #9ed0e6;
+  border: 4px solid #0e202c;
+
+  margin: 4px 5px;
+}
+.board[data-theme="nankai"] .track-number { color: #0c3557; }
+.board[data-theme="nankai"] .track-caption { color: #0c3557; background: rgba(12, 53, 87, 0.12); }
+
+/* ---- HANSHIN (Classic Silver Fascia & Circular Cobalt Track Badge) ---- */
+.board[data-theme="hanshin"] .masthead {
+  background: #dde2e6;
+  color: #162e45;
+  border-top: 6px solid #2b82c4;
+}
+.board[data-theme="hanshin"] .board-title { color: #13293f; }
+.board[data-theme="hanshin"] .board-title small { color: #36526d; }
+.board[data-theme="hanshin"] .topline,
+.board[data-theme="hanshin"] .station-menu summary,
+.board[data-theme="hanshin"] .header-route-en { color: #244560; border-color: rgba(20, 45, 70, 0.16); }
+.board[data-theme="hanshin"] .platform-nav .nav-pill { color: #1d3c57; background: rgba(255, 255, 255, 0.55); border-color: rgba(20, 50, 80, 0.2); }
+.board[data-theme="hanshin"] .platform-nav .nav-pill.active { background: #1c5896; color: #ffffff; border-color: #1c5896; }
+.board[data-theme="hanshin"] .departure-time,
+.board[data-theme="hanshin"] .destination-jp { color: #ffd070; }
+.board[data-theme="hanshin"] .track-cell {
+  background: radial-gradient(circle at 35% 30%, #2478bf, #124b82);
+  border-radius: 50%;
+  margin: 8px 4px;
+  border: 2px solid #86c1f2;
+}
+.board[data-theme="hanshin"] .track-number { color: #ffffff; }
+
+/* ---- TOKYO METRO (Modern Cyan Signage LCD) ---- */
+.board[data-theme="tokyometro"] .masthead {
+  background: #163342;
+  border-top-width: 0;
+  border-left: 10px solid #2cc0e3;
+}
+.board[data-theme="tokyometro"] .departure { border-bottom: 2px solid #263e4d; }
+.board[data-theme="tokyometro"] .type-badge { background: #1a445c; border-color: #74bad6; }
+.board[data-theme="tokyometro"] .destination-jp { font-weight: 700; }
+
+/* Shared theme sizing & interactive controls */
+.board[data-theme] .track-number { font: 400 clamp(30px, 5.7vw, 110px)/1 var(--num-font); line-height: 0.95; }
+.board[data-theme] .track-caption { margin-top: 3px; font-size: 10.5px; line-height: 1.1; }
+.board[data-theme] .train-name { font-size: clamp(18px, min(2.75vw, 4.6vh), 54px); }
+
+.train-name.announcement-trigger {
+  display: block;
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  cursor: pointer;
+  max-width: 100%;
+}
+.announcement-hit {
+  background: none;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  text-align: inherit;
+  font: inherit;
+  color: inherit;
+  width: 100%;
+  cursor: pointer;
+  min-width: 0;
+  flex: 1;
+}
+.announcement-hit:focus-visible { outline: 2px solid #f0d78c; outline-offset: 3px; }
+
+.sound-trigger {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 9px);
+  right: calc(env(safe-area-inset-right, 0px) + 50px);
+  z-index: 12;
+  background: rgba(14, 19, 26, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #dbe6f2;
+
+  width: 34px;
+  height: 30px;
+  border-radius: 6px;
+  opacity: 0.72;
+  font-size: 15px;
+  backdrop-filter: blur(8px);
+  transition: opacity 0.16s ease, background 0.16s ease, border-color 0.16s ease;
+}
+.sound-trigger:hover, .sound-trigger:focus-visible, .sound-trigger[data-ready="true"] {
+  opacity: 1;
+  background: rgba(35, 48, 64, 0.95);
+  border-color: rgba(255, 255, 255, 0.36);
+}
+.sound-trigger[data-ready="true"] { color: #7ef598; border-color: rgba(126, 245, 152, 0.45); }
+
+.announcement-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.announcement-preview { font-size: 12px; line-height: 1.7; color: #b9cbbc; white-space: pre-wrap; overflow-wrap: anywhere; }
+.announcement-status { font-size: 12px; color: #d5dfb0; line-height: 1.6; }
+.announcement-settings .control { min-height: 44px; }
+.announcement-settings input[type="range"] { width: 100%; }
+.row-announcement { margin: 12px 0; }
+.theme-note { font-size: 12px; color: #a6bfb0; line-height: 1.6; }
+
+@media (max-width: 599px) {
+  .board[data-theme] .jr-mark { font-size: 12px; }
+  .board[data-theme] .track-hero { padding: 4px 7px; margin-right: 0; }
+  .board[data-theme] .masthead { border-left-width: 5px; }
+  .board[data-theme] .column-head > div { padding-inline: 4px; }
+  .board[data-theme] .column-head .jp { font-size: 11px; }
+  .board[data-theme] .column-head .en { font-size: 8px; }
+  .board[data-theme="kintetsu"] .track-cell,
+  .board[data-theme="hankyu"] .track-cell,
+  .board[data-theme="nankai"] .track-cell { margin: 2px; border-width: 2px; }
+}
+
+.board[data-theme][data-mode="led"] .departure { background: #070906; }
+.board[data-theme][data-mode="led"] .type-badge { background: rgba(12, 16, 11, 0.92); border-color: rgba(255, 175, 92, 0.35); }
+.board[data-theme][data-mode="led"] .departure-time { color: #78f76c; }
+.board[data-theme][data-mode="led"] .destination-jp { color: #ffca57; }
+
+@media (min-width: 600px) and (orientation: portrait) {
+  .board[data-theme] .board-title { font-size: 32px; }
+  .board[data-theme] .header-route-jp { font-size: 18px; }
+  .board[data-theme] .header-route-en, .board[data-theme] .train-note { font-size: 12px; }
+  .board[data-theme] .train-en, .board[data-theme] .destination-en { font-size: 13px; }
+  .board[data-theme] .train-name { font-size: 27px; }
+  .board[data-theme] .train-meta { margin-top: 8px; }
+  .board[data-theme] .train-note, .board[data-theme] .destination-en { white-space: normal; }
+  .board[data-theme] .type-text { font-size: 30px; }
+  .board[data-theme] .type-en { font-size: 11px; }
+  .board[data-theme] .track-number { font-size: 54px; }
+}
+
+.board[data-theme] .departure-time { line-height: 1.12; }
+@media (max-width: 599px) and (orientation: portrait) {
+  .board[data-theme] { min-height: 684px; }
+  .board[data-theme] .column-head, .board[data-theme] .departure {
+    grid-template-columns: 21% 22% 1fr 12%;
+    grid-template-areas: "type time destination track" "train train train cars";
+  }
+  .board[data-theme] .column-head { grid-template-areas: "type time destination track"; }
+  .board[data-theme] .column-head [data-column="train"],
+  .board[data-theme] .column-head [data-column="cars"] { display:none; }
+  .board[data-theme] .column-head > div { padding-left: 8px; }
+  .board[data-theme] .column-head .jp { font-size: 13px; }
+  .board[data-theme] .column-head .en { font-size: 9px; }
+  .board[data-theme] .departure { grid-template-rows: 52% 48%; }
+  .board[data-theme] .departure .type-cell { gap: 3px; padding-left: 7px; }
+  .board[data-theme] .type-badge { height: 5.2vh; min-height: 32px; max-height: 51px; }
+  .board[data-theme] .type-en { font-size: 8px; line-height: 1.05; }
+  .board[data-theme] .departure-time { font-size: 7.5vw; }
+  .board[data-theme] .destination-jp { font-size: 7vw; }
+  .board[data-theme] .destination-en { font-size: 10px; margin-top: 1px; }
+  .board[data-theme] .track-cell { margin: 3px; border: 0; border-radius: 0; }
+  .board[data-theme] .track-number { font-size: 8vw; }
+  .board[data-theme] .train-cell {
+    display: grid; align-content: center; align-items: center; padding: 1px 6px;
+    grid-template-columns: minmax(0,1fr) auto; gap: 2px 6px;
+    grid-template-areas: "name signs" "note note" "english english";
+  }
+  .board[data-theme] .train-heading { grid-area: name; }
+  .board[data-theme] .train-name { font-size: 4.8vw; }
+  .board[data-theme] .service-strip { grid-area: signs; margin: 0; max-width: 29vw; }
+  .board[data-theme] .train-meta { grid-area: note; margin: 0; }
+  .board[data-theme] .train-note { font-size: 10px; white-space: nowrap; }
+  .board[data-theme] .train-en { grid-area: english; margin: 0; font-size: 9px; line-height: 1.1; }
+  .board[data-theme] .cars-number { font-size: 5vw; }
+  .board[data-theme] .cars-number small { font-size: 10px; }
+  .board[data-theme] .board-title { font-size: 6vw; }
+  .board[data-theme] .board-title small { display: block; margin: 2px 0 0; }
+  .board[data-theme].no-english .board-title small { display: none; }
+  .board[data-theme] .heading-main { padding-block: 3px 7px; }
+  .board[data-theme] .track-hero { padding: 4px; }
+  .board[data-theme] .heading-copy { flex: 1; }
+  .board[data-theme] .header-routes { margin-top: 5px; }
+  .board[data-theme] .train-en, .board[data-theme] .train-note { overflow: hidden; text-overflow: ellipsis; }
+  .board[data-theme] .header-route { flex: 0 1 auto; }
+}
+
+@media (max-height: 680px) {
+  .board[data-theme] .type-text { font-size: min(4.25vw, 4.35vh); line-height: 1.1; }
+}
+@media (max-width: 599px) and (orientation: portrait) {
+  .board[data-theme] .type-text { font-size: min(4.6vw, 2.35vh); }
+  .board[data-theme] .service-strip { max-width: 34vw; }
+  .board[data-theme] .service-strip .service-feature { min-width: 13px; }
+  .board[data-theme] .service-strip .service-feature svg { width: 16px; height: 16px; }
+}

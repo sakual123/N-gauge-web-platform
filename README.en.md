@@ -2,11 +2,13 @@
 
 [简体中文](README.md) · [日本語](README.ja.md) · **English**
 
-[Live demo](https://n-gauge-platform-board.clear-seal-8717.chatgpt.site/) · [Local deployment guide](docs/DEPLOYMENT.en.md) · [Architecture](docs/ARCHITECTURE.md) · [MIT license](LICENSE)
+[Live demo](https://sakual123.github.io/N-gauge-web-platform/) · [Local deployment guide](docs/DEPLOYMENT.en.md) · [Architecture](docs/ARCHITECTURE.md) · [MIT license](LICENSE)
 
 A Japanese railway departure-board simulator for N gauge layouts and iPad displays. It uses a JR East inspired overall layout with separate branding, service types and equipment indicators for private railways and special trains. Built with plain HTML, CSS and JavaScript; no framework or frontend dependencies are required.
 
-![iPad landscape preview](docs/images/v13-shikoku-landscape.jpg)
+[Railway map](https://sakual123.github.io/N-gauge-web-platform/map.html) · Explore sample routes before adding a train. Select a station to see stops or dispatch a train to either loop. The garage supports custom consist lengths, run logs and fleet statistics. The online version stores records in the current browser. Export a backup before switching devices.
+
+![iPad landscape preview](docs/images/station-board.jpg)
 
 
 V13 adds Shikoku: ten presets and 154 dated references across Shiokaze, Ishizuchi, Nanpu, Shimanto, Uwakai, Ashizuri, Uzushio and Marine Liner. Shared service references do not guarantee the assigned fleet. Marine Liner No. 2 is excluded from the 5000-series preset. Eighteen product records were added; five are explicitly marked announced. Large-text reading is available in settings and the model directory; this device-local preference is separate from train backup files. See [V13 research](docs/NSCALE-V13-RESEARCH.md).

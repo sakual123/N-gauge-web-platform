@@ -1,6 +1,6 @@
 {
   "name": "n-gauge-web-platform",
-  "version": "0.17.0",
+  "version": "0.18.0",
   "private": true,
   "description": "Japanese railway platform departure board simulator for N gauge layouts and iPad",
   "license": "MIT",
@@ -13,7 +13,7 @@
   "engines": {
     "node": ">=22"
   },
-  "homepage": "https://n-gauge-platform-board.clear-seal-8717.chatgpt.site/",
+  "homepage": "https://sakual123.github.io/N-gauge-web-platform/",
   "repository": {
     "type": "git",
     "url": "https://github.com/sakual123/N-gauge-web-platform.git"

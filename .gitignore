@@ -10,3 +10,9 @@ work/
 *.log
 *.tar.gz
 *.zip
+
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+__pycache__/

@@ -38,6 +38,9 @@
           !(train.purchaseDate === '' || isCanonicalDate(train.purchaseDate, true)) ||
           !(train.price === null || (Number.isSafeInteger(train.price) && train.price >= 0 && train.price <= 99999999999)) ||
           !currencies.has(train.currency)) throw invalid();
+      const formation = train.formation;
+      if (formation !== undefined && (!formation || typeof formation.combinedBasic !== 'boolean' ||
+          !(formation.cars === null || (Number.isInteger(formation.cars) && formation.cars >= 1 && formation.cars <= 30)))) throw invalid();
       const runIds = new Set();
       const runs = train.runs.map(run => {
         if (!run || !isCanonicalDate(run.startedAt) ||
@@ -51,12 +54,14 @@
       });
       return {
         id: uniqueId(train.id, trainIds),
+        ...(train.modelId ? { modelId: cleanText(train.modelId, 80, true) } : {}),
         name: cleanText(train.name, 100, true),
         sku: cleanText(train.sku, 60),
         purchaseDate: train.purchaseDate,
         price: train.price,
         currency: train.currency,
         note: cleanText(train.note, 500),
+        ...(formation ? { formation: { cars: formation.cars, combinedBasic: formation.combinedBasic } } : {}),
         runs
       };
     }));
@@ -99,6 +104,8 @@
         data.trains.push(train);
         continue;
       }
+      if (!existing.modelId && train.modelId) existing.modelId = train.modelId;
+      if (!existing.formation && train.formation) existing.formation = train.formation;
       const seen = new Set(existing.runs.map(run => run.id));
       existing.runs.push(...train.runs.filter(run => !seen.has(run.id)));
     }

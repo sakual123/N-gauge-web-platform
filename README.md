@@ -2,11 +2,13 @@
 
 **简体中文** · [日本語](README.ja.md) · [English](README.en.md)
 
-[在线体验](https://n-gauge-platform-board.clear-seal-8717.chatgpt.site/) · [本地部署教材](docs/DEPLOYMENT.zh-CN.md) · [结构说明](docs/ARCHITECTURE.md) · [MIT 许可](LICENSE)
+[在线体验](https://sakual123.github.io/N-gauge-web-platform/) · [本地部署教材](docs/DEPLOYMENT.zh-CN.md) · [结构说明](docs/ARCHITECTURE.md) · [MIT 许可](LICENSE)
 
 面向 N 比例铁路模型和 iPad 的日本铁路站台发车标模拟器。以 JR 东日本风格为主体，为私铁和特殊列车提供独立的品牌、种别和设备标识。纯 HTML / CSS / JavaScript，无框架，无需安装前端依赖。
 
-![iPad 横屏预览](docs/images/v13-shikoku-landscape.jpg)
+[铁路线路图](https://sakual123.github.io/N-gauge-web-platform/map.html) · 空车库可直接浏览示例线路，点击车站查看停站信息，选择列车可派往内圈或外圈。车库支持自定义编组、跑车记录和统计。在线版记录只存在当前浏览器中，换设备前请先导出备份。
+
+![iPad 横屏预览](docs/images/station-board.jpg)
 
 
 V13 新增四国地区：8000／8600潮风与石锤、2700南风／四万十、2000宇和海／足摺、2600涡潮及5000 Marine Liner，共10个预设和154条参考记录。8000／8600共用服务时刻，不保证当日车底；Marine Liner排除不带5000系的2号。新增18项模型资料，其中5项明确标为预告。屏幕设置和模型目录可开启大字阅读，偏好只保存在本设备，不随列车设置备份迁移。详见 [V13核对记录](docs/NSCALE-V13-RESEARCH.md)。
