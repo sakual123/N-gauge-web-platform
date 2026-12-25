@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#30363b">
+  <meta name="theme-color" content="#0d1218">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="模型駅">
@@ -11,23 +11,59 @@
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="icon-180.png">
-  <link rel="stylesheet" href="styles.css?v=15">
-  <link rel="stylesheet" href="themes.css?v=14-final3">
-  <link rel="stylesheet" href="nscale.css?v=14-final3"><link rel="stylesheet" href="formation-guide.css?v=14-final3">
-  <link rel="stylesheet" href="experience.css?v=14-final3"><link rel="stylesheet" href="reading.css?v=14-final3">
-  <link rel="stylesheet" href="settings.css?v=16.1">
+  <link rel="stylesheet" href="styles.css?v=20">
+  <link rel="stylesheet" href="themes.css?v=20">
+  <link rel="stylesheet" href="nscale.css?v=19"><link rel="stylesheet" href="formation-guide.css?v=19">
+  <link rel="stylesheet" href="experience.css?v=18"><link rel="stylesheet" href="reading.css?v=14-final3">
+  <link rel="stylesheet" href="settings.css?v=19">
   <title>模型駅 · 列車ご案内</title>
 </head>
 <body>
   <main class="board" id="board" data-mode="lcd" aria-label="JR 东日本风格模型列车信息牌">
     <header class="masthead">
-      <div class="topline"><a class="garage-entry" href="garage.html" lang="zh-CN">我的车库</a><span class="jr-mark" aria-hidden="true">JR</span><span class="topline-caption">Next Departure</span><span class="station-name">模型駅 · MODEL STATION</span></div>
-      <div class="heading-main"><div class="heading-copy"><div class="board-title">今度の列車<small>Train Information</small></div><div class="header-routes" id="header-routes"></div></div><div class="track-hero"><span class="hero-numbers">1·2</span><span class="hero-aside"><span class="hero-arrow" aria-hidden="true">→</span>番線</span></div></div>
+      <div class="topline">
+        <span class="jr-mark" aria-hidden="true">JR</span>
+        <details class="station-menu" lang="zh-CN">
+          <summary aria-label="模型駅导航"><span class="menu-icon" aria-hidden="true"></span>模型駅</summary>
+        <nav class="platform-nav" id="station-nav" lang="zh-CN" aria-label="模型駅功能导航">
+          <a class="station-link active" href="index.html" aria-current="page">站台屏</a>
+          <a class="garage-entry station-link" href="garage.html">我的车库</a>
+          <a class="station-link" href="map.html">日本线路图</a>
+          <a class="station-link" href="garage.html#analytics">车辆统计</a>
+          <a class="station-link" href="trades.html">买卖记录</a>
+          <a class="station-link" href="nscale-models.html">品号目录</a>
+        </nav>
+        </details>
+      </div>
+      <div class="heading-main">
+        <div class="heading-copy">
+          <div class="board-title">今度の列車<small>Train Information</small></div>
+          <div class="header-routes" id="header-routes"></div>
+        </div>
+        <div class="track-hero">
+          <span class="hero-numbers">1・2</span>
+          <span class="hero-aside"><span class="hero-arrow" aria-hidden="true">→</span>番線</span>
+        </div>
+      </div>
     </header>
-    <div class="column-head" aria-hidden="true"><div><div class="jp">種別</div><div class="en">Type</div></div><div><div class="jp">列車名 / 路線</div><div class="en">Train / Line</div></div><div><div class="jp">時刻</div><div class="en">Time</div></div><div><div class="jp">行先</div><div class="en">Destination</div></div><div><div class="jp">両数</div><div class="en">Cars</div></div><div><div class="jp">番線</div><div class="en">Track</div></div></div>
+    <div class="column-head" aria-hidden="true">
+      <div><div class="jp">種別</div><div class="en">Type</div></div>
+      <div><div class="jp">列車名 / 路線</div><div class="en">Train / Line</div></div>
+      <div><div class="jp">発車時刻</div><div class="en">Departure Time</div></div>
+      <div><div class="jp">行先</div><div class="en">Destination</div></div>
+      <div><div class="jp">両数</div><div class="en">Cars</div></div>
+      <div><div class="jp">番線</div><div class="en">Track</div></div>
+    </div>
     <section class="departures" id="departures" aria-label="列车班次"></section>
-    <footer class="board-footer"><span class="footer-label">お知らせ</span><span class="footer-message" id="footer-message"></span><span class="footer-meta">手動設定<span class="footer-clock" id="clock" title="日本时间 JST">--:--</span></span></footer>
-    <section class="train-ticker" id="train-ticker" aria-label="滚动列车案内"><div class="ticker-badge"><span>列車案内</span><small id="ticker-platform">1番線</small></div><div class="ticker-window"><div class="ticker-track" id="ticker-track"></div></div></section>
+    <footer class="board-footer">
+      <span class="footer-label">お知らせ</span>
+      <span class="footer-message" id="footer-message"></span>
+      <span class="footer-meta"><span class="live-dot" aria-hidden="true"></span>手動設定<span class="footer-clock" id="clock" title="日本时间 JST">--:--</span><span class="footer-tz">JST</span></span>
+    </footer>
+    <section class="train-ticker" id="train-ticker" aria-label="滚动列车案内">
+      <div class="ticker-badge"><span>列車案内</span><small id="ticker-platform">1番線</small></div>
+      <div class="ticker-window"><div class="ticker-track" id="ticker-track"></div></div>
+    </section>
   </main>
   <button type="button" class="settings-trigger" id="open-settings" aria-label="打开列车设置" aria-controls="settings" aria-expanded="false" title="列车设置"><span aria-hidden="true">···</span></button>
   <button type="button" class="sound-trigger" id="sound-toggle" title="启用日语到站播报" aria-label="切换到站播报声音" aria-pressed="false">♫</button>
@@ -35,17 +71,17 @@
   <aside class="editor" id="settings" lang="zh-CN" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
     <div class="editor-header"><h1 id="settings-title">列车设置</h1><button type="button" class="done" id="close-settings">完成</button></div>
     <div class="editor-nav" role="tablist" aria-label="设置分类"><button type="button" role="tab" id="editor-tab-trains" data-editor-view="trains" aria-controls="train-view" aria-selected="true">列车</button><button type="button" role="tab" id="editor-tab-display" data-editor-view="display" aria-controls="display-view" aria-selected="false">屏幕</button><button type="button" role="tab" id="editor-tab-audio" data-editor-view="audio" aria-controls="audio-view" aria-selected="false">声音</button></div>
-    <div id="train-tools" data-editor-section="trains"><p class="editor-subtitle" id="catalog-summary"></p><div class="platform-tabs" role="tablist" aria-label="选择站台"><button type="button" class="platform-tab" id="tab-1" role="tab" aria-selected="true" aria-controls="train-view" data-platform="1"><b>1</b>站台 · 外圈</button><button type="button" class="platform-tab" id="tab-2" role="tab" aria-selected="false" aria-controls="train-view" data-platform="2"><b>2</b>站台 · 内圈</button></div><div class="row-selectors" id="row-selectors" role="tablist" aria-label="选择先发或次发列车"></div></div>
+    <div id="train-tools" data-editor-section="trains"><p class="editor-subtitle" id="catalog-summary"></p><div class="platform-tabs" role="tablist" aria-label="选择站台"><button type="button" class="platform-tab" id="tab-1" role="tab" aria-selected="true" aria-controls="train-view" data-platform="1"><b>1</b>站台 · 外圈 R315</button><button type="button" class="platform-tab" id="tab-2" role="tab" aria-selected="false" aria-controls="train-view" data-platform="2"><b>2</b>站台 · 内圈 R282</button></div><div class="row-selectors" id="row-selectors" role="tablist" aria-label="选择先发或次发列车"></div></div>
     <div class="editor-scroll" id="editor-scroll">
       <section id="train-view" role="tabpanel" aria-labelledby="editor-tab-trains" data-editor-section="trains"><div class="reference-toolbar"><button type="button" class="secondary" id="apply-timetable">四行套用默认参考班次</button><a class="reference-source" href="timetable.html" target="_blank" rel="noopener">周日班次与来源 ↗</a></div><div id="platform-form" role="tabpanel" aria-labelledby="row-tab-outer-first"></div></section>
       <section id="display-view" role="tabpanel" aria-labelledby="editor-tab-display" data-editor-section="display" hidden>
       <details class="appearance" open><summary>显示选项与场景</summary>
         <div class="form-group"><label class="form-label" for="display-theme">整屏站台风格</label><select class="control" id="display-theme"><option value="auto">自动匹配首行（未收录用JR东）</option></select><p class="theme-note" id="theme-info"></p></div>
-        <div class="form-group"><label class="form-label" for="display-mode">显示材质</label><select class="control" id="display-mode"><option value="lcd">现代 LCD · 白字与分类色</option><option value="led">传统 LED · 绿字时刻与点阵感</option></select></div>
+        <div class="form-group"><label class="form-label" for="display-mode">显示材质</label><select class="control" id="display-mode"><option value="lcd">现代 LCD · 高对比玻璃面板</option><option value="led">传统 LED · 三色/全彩点阵光晕</option></select></div>
         <label class="check-label"><input type="checkbox" data-reading-control>放大设置与模型资料文字</label>
         <label class="check-label"><input type="checkbox" id="show-english" checked>显示英文信息</label><label class="check-label"><input type="checkbox" id="show-matrix">叠加 LED 点阵质感</label><label class="check-label"><input type="checkbox" id="show-series" checked>备注中显示车辆型号</label><label class="check-label"><input type="checkbox" id="keep-awake">保持屏幕常亮（浏览器支持时）</label>
         <div class="form-group"><label class="form-label" for="custom-message">底部提示</label><input class="control" id="custom-message" maxlength="100" autocomplete="off"></div>
-        <div class="form-group"><label class="form-label" for="scene">快速载入四班车（保留自定义节数）</label><select class="control" id="scene"><option value="kantoPrivate">关东私铁 · SPACIA X / Laview / GSE / Skyliner</option><option value="tokaiPrivate">东海私铁 · 名铁 / 静铁 / 伊豆</option><option value="hokkaidoLocal">北海道 · 道南 / 札幌 / 函馆地方交通</option><option value="shikoku">四国 · 潮风 / 南风 / Marine Liner / 宇和海</option><option value="kyushu">九州 · Kamome / Sonic / 由布院之森 / 西铁</option><option value="specialJR">特殊标识 · Saphir / GranClass / N’EX / 寝台</option><option value="specialPrivate">私铁标识 · しまかぜ / あをによし / 京阪 / 阪急</option><option value="specialSeats">座席对照 · Green Car / u-seat</option><option value="mixed">JR × 近铁 · 混合展示</option><option value="east">关东通勤线路</option><option value="express">JR 东日本特急</option><option value="shinkansen">东日本新干线</option><option value="west">JR 西日本 · 通勤与特急</option><option value="kansai">关西私铁 · 阪急 / 京阪 / 南海 / 近铁</option><option value="tokai">东海 · 东海道新干线与在来线</option><option value="hokkaido">北海道 · 新干线 / 特急 / Airport</option><option value="original">怀旧列车 × 东日本新干线</option></select></div>
+        <div class="form-group"><label class="form-label" for="scene">快速载入四班车（保留自定义节数）</label><select class="control" id="scene"><option value="flagship">旗舰列车 · サフィール踊り子 / 500系 / ひのとり / SPACIA X</option><option value="kintetsuFleet">近铁专场 · ひのとり / しまかぜ / 8A系 / 大阪线</option><option value="kantoPrivate">关东私铁 · SPACIA X / Laview / GSE / Skyliner</option><option value="tokaiPrivate">东海私铁 · 名铁 / 静铁 / 伊豆</option><option value="hokkaidoLocal">北海道 · 道南 / 札幌 / 函馆地方交通</option><option value="shikoku">四国 · 潮风 / 南风 / Marine Liner / 宇和海</option><option value="kyushu">九州 · Kamome / Sonic / 由布院之森 / 西铁</option><option value="specialJR">特殊标识 · Saphir / GranClass / N’EX / 寝台</option><option value="specialPrivate">私铁标识 · しまかぜ / あをによし / 京阪 / 阪急</option><option value="specialSeats">座席对照 · Green Car / u-seat</option><option value="mixed">JR × 近铁 · 混合展示</option><option value="east">关东通勤线路</option><option value="express">JR 东日本特急</option><option value="shinkansen">东日本新干线</option><option value="west">JR 西日本 · 通勤与特急</option><option value="kansai">关西私铁 · 阪急 / 京阪 / 南海 / 近铁</option><option value="tokai">东海 · 东海道新干线与在来线</option><option value="hokkaido">北海道 · 新干线 / 特急 / Airport</option><option value="original">怀旧列车 × 东日本新干线</option></select></div>
         <div class="editor-actions"><button type="button" class="secondary" id="load-scene">载入此场景</button><button type="button" class="secondary" id="fullscreen">全屏显示</button><button type="button" class="secondary danger" id="restore">恢复默认班次</button></div>
       </details>
       <details class="appearance backup-settings"><summary>设置备份与迁移</summary><p class="service-help">在电脑导出JSON，通过文件传到iPad后在这里导入。包含四班列车、模型节数、固定时间、屏幕、滚动与声音偏好；只在当前浏览器读取。</p><div class="editor-actions"><button type="button" class="secondary" id="export-settings">导出设置备份</button><button type="button" class="secondary" id="import-settings">导入设置备份</button><button type="button" class="secondary" id="undo-backup" hidden>恢复导入前设置</button></div><input type="file" id="settings-file" accept=".json,application/json" aria-label="选择设置JSON备份" hidden><div id="backup-preview" class="backup-preview" hidden><p id="backup-name" class="backup-name"></p><ul id="backup-trains" class="backup-trains"></ul><p id="backup-summary" class="service-help"></p><p class="service-help">应用后将替换当前设置；可以在本页恢复导入前的完整设置，包括撤销导入后的改动。</p><div class="editor-actions"><button type="button" class="secondary" id="apply-backup" disabled>应用这份备份</button><button type="button" class="secondary" id="cancel-backup">取消导入</button></div></div><p id="backup-status" class="service-help" role="status"></p></details>
@@ -78,6 +114,6 @@
   </aside>
   <div class="toast" id="toast" role="status" hidden></div>
   <noscript>此信息牌需要启用 JavaScript 才能显示列车与设置。</noscript>
-  <script src="catalog.js?v=14-final3"></script><script src="catalog-regions.js?v=14-final3"></script><script src="catalog-expanded.js?v=14-final3"></script><script src="special-services.js?v=14-final3"></script><script src="journey-data.js?v=14-final3"></script><script src="service-ui.js?v=14-final3"></script><script src="timetable-data.js?v=14-final3"></script><script src="timetable-model.js?v=14-final3"></script><script src="timetable-ui.js?v=14-final3"></script><script src="themes.js?v=14-final3"></script><script src="announcement-data.js?v=14-final3"></script><script src="announcement-model.js?v=14-final3"></script><script src="model.js?v=14-final3"></script><script src="journey-model.js?v=14-final3"></script><script src="journey-ui.js?v=14-final3"></script><script src="announcements.js?v=14-final3"></script><script src="nscale-data.js?v=14-final3"></script><script src="nscale-model.js?v=14-final3"></script><script src="nscale-ui.js?v=14-final3"></script><script src="vehicle-search.js?v=14-final3"></script><script src="vehicle-search-ui.js?v=14-final3"></script><script src="settings-backup.js?v=14-final3"></script><script src="reading-preference.js?v=14-final3"></script><script src="app.js?v=14-final3"></script>
+  <script src="catalog.js?v=14-final3"></script><script src="catalog-regions.js?v=14-final3"></script><script src="catalog-expanded.js?v=14-final3"></script><script src="special-services.js?v=14-final3"></script><script src="journey-data.js?v=14-final3"></script><script src="service-ui.js?v=14-final3"></script><script src="timetable-data.js?v=14-final3"></script><script src="timetable-model.js?v=14-final3"></script><script src="timetable-ui.js?v=14-final3"></script><script src="themes.js?v=14-final3"></script><script src="announcement-data.js?v=14-final3"></script><script src="announcement-model.js?v=14-final3"></script><script src="model.js?v=18"></script><script src="journey-model.js?v=14-final3"></script><script src="journey-ui.js?v=14-final3"></script><script src="announcements.js?v=14-final3"></script><script src="nscale-data.js?v=14-final3"></script><script src="nscale-model.js?v=14-final3"></script><script src="nscale-ui.js?v=14-final3"></script><script src="vehicle-search.js?v=14-final3"></script><script src="vehicle-search-ui.js?v=14-final3"></script><script src="settings-backup.js?v=14-final3"></script><script src="reading-preference.js?v=14-final3"></script><script src="app.js?v=20"></script>
 </body>
 </html>

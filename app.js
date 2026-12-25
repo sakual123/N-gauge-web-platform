@@ -2,21 +2,61 @@
   'use strict';
   const D=window.RAIL_DATA,M=window.RAIL_MODEL,U=window.RAIL_SERVICE_UI,T=window.RAIL_JOURNEY_UI,TT=window.RAIL_TIMETABLE_MODEL,TUI=window.RAIL_TIMETABLE_UI,THEMES=window.RAIL_THEMES,A=window.RAIL_ANNOUNCEMENTS,N=window.RAIL_NSCALE_UI,KEY='n-gauge-platform-board-v2',OLD_KEY='n-gauge-platform-board-v1';
   const $=s=>document.querySelector(s),board=$('#board'),list=$('#departures'),editor=$('#settings'),form=$('#platform-form'),shade=$('#shade'),opener=$('#open-settings');
-  let state=M.defaults(),platform=1,editorView='trains',fitFrame=0,saveTimer=0,toastTimer=0,previousFocus=null,wakeLock=null,awakeRequested=false;
+  let state=M.defaults(),hasSaved=false,platform=1,editorView='trains',fitFrame=0,saveTimer=0,toastTimer=0,previousFocus=null,wakeLock=null,awakeRequested=false;
   const activeRows={1:'outer-first',2:'inner-first'};
-  for(const key of [KEY,OLD_KEY]){try{const raw=JSON.parse(localStorage.getItem(key));if(raw&&[1,2].includes(raw.version)){state=M.normalize(raw);break;}}catch(_){}}
+  for(const key of [KEY,OLD_KEY]){try{const raw=JSON.parse(localStorage.getItem(key));if(raw&&[1,2].includes(raw.version)){state=M.normalize(raw);hasSaved=true;break;}}catch(_){}}
+  if (!hasSaved) {
+    state = M.scene('flagship') || state;
+    Object.assign(state.formations, { 'e261-saphir': 8, '500-kodama': 8, 'kintetsu-hinotori': 6, 'tb-n100': 6 });
+    for (const platform of [1, 2]) {
+      const [first, next] = state.rows.filter(row => row.platform === platform);
+      if (next.time >= first.time) continue;
+      const later = TT.filterTrips(next.vehicleId).find(trip => trip.time > first.time);
+      if (later) TT.apply(next, later.id);
+    }
+  }
   const E=(tag,cls,value)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(value!==undefined)el.textContent=value;return el;};
+  const stationMenu = document.querySelector('.station-menu');
+  document.addEventListener('click', event => {
+    if (!stationMenu.contains(event.target) || event.target.closest('a')) stationMenu.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && stationMenu.open) {
+      stationMenu.open = false;
+      stationMenu.querySelector('summary').focus();
+    }
+  });
   function toast(value){const el=$('#toast');el.textContent=value;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,4200);}
   function persist(){clearTimeout(saveTimer);try{localStorage.setItem(KEY,JSON.stringify(state));$('#saving').textContent='已保存 · 当前浏览器自动记忆';}catch(_){$('#saving').textContent='浏览器不允许保存，本页内的修改仍有效';}}
   function save(){clearTimeout(saveTimer);$('#saving').textContent='正在保存…';saveTimer=setTimeout(persist,160);}
-  function fit(){fitFrame=0;for(const el of document.querySelectorAll('[data-fit]')){el.style.fontSize='';const width=el.clientWidth;if(!width)continue;let size=parseFloat(getComputedStyle(el).fontSize);const min=innerWidth<600?10:16;for(let i=0;i<6&&el.scrollWidth>width+1&&size>min;i++){size=Math.max(min,size*width/el.scrollWidth*.983);el.style.fontSize=size+'px';}el.style.overflow='hidden';el.style.textOverflow='ellipsis';}T.fit();}
+  const DISPATCH_KEY='n-gauge-dispatch-labels-v1';
+  function readDispatchLabels(){try{return JSON.parse(sessionStorage.getItem(DISPATCH_KEY)||'{}');}catch(_){return {};}}
+  function saveDispatchLabel(rowId,vid,info){try{const map=readDispatchLabels();if(info)map[rowId+'|'+vid]=info;else delete map[rowId+'|'+vid];sessionStorage.setItem(DISPATCH_KEY,JSON.stringify(map));}catch(_){}}
+  function fit() {
+    fitFrame = 0;
+    const range = document.createRange();
+    for (const el of document.querySelectorAll('[data-fit]')) {
+      el.style.fontSize = '';
+      const width = el.getBoundingClientRect().width;
+      if (!width) continue;
+      range.selectNodeContents(el);
+      const textWidth = range.getBoundingClientRect().width;
+      if (textWidth > width - 2) {
+        const fontSize = parseFloat(getComputedStyle(el).fontSize);
+        el.style.fontSize = Math.max(8, fontSize * (width - 2) / textWidth * .98) + 'px';
+      }
+      el.style.overflow = 'hidden';
+      el.style.textOverflow = 'ellipsis';
+    }
+    T.fit();
+  }
   function scheduleFit(){if(!fitFrame)fitFrame=requestAnimationFrame(fit);}
   function code(line){const el=E('span','route-code',line.code);el.style.setProperty('--route-color',line.color);return el;}
-  function headerRoutes(){const container=$('#header-routes');container.textContent='';for(const p of [1,2]){const row=state.rows.find(r=>r.platform===p),v=M.byId.get(row.vehicleId),line=D.lines[v.line],group=E('div','header-route');group.style.setProperty('--route-color',line.color);group.append(code(line));const labels=E('div','header-route-text'),jp=E('div','header-route-jp');jp.append(E('span','loop-label',p===1?'1 外圈':'2 内圈'),document.createTextNode(line.name));labels.append(jp,E('div','header-route-en',line.en));group.append(labels);container.append(group);}}
+  function headerRoutes(){const container=$('#header-routes');container.textContent='';for(const p of [1,2]){const row=state.rows.find(r=>r.platform===p),v=M.byId.get(row.vehicleId),line=D.lines[v.line],group=E('div','header-route');group.style.setProperty('--route-color',line.color);group.append(code(line));const labels=E('div','header-route-text'),jp=E('div','header-route-jp');jp.append(document.createTextNode(line.name));labels.append(jp,E('div','header-route-en',line.en));group.append(labels);container.append(group);}}
   function render(){list.textContent='';state.rows.forEach(row=>{
     const v=M.byId.get(row.vehicleId),line=D.lines[v.line],operator=row.style==='auto'?v.operator:row.style;const marks=U.presentation(row,v),seatNote=row.reservationMode==='allReserved'&&!/全車グリーン/.test(v.seat)?'全車指定席':row.seat,cars=M.carsFor(state,v.id);const article=E('article','departure');article.dataset.rowId=row.id;article.dataset.vehicleId=v.id;article.dataset.operator=operator;article.dataset.kind=v.kind;article.dataset.brand=marks.brand||'';article.classList.toggle('has-special',Boolean(marks.features.length||marks.brand||(row.markerMode!=='off'&&row.seatAvailability)));article.style.setProperty('--route-color',line.color);article.style.setProperty('--service-color',v.kind==='commuter'?'#f4f7f2':v.accent);article.setAttribute('aria-label',`${row.platform}站台${row.platform===1?'外圈':'内圈'}，${marks.name}${row.number}，${row.time}，开往${row.destination}，${cars}节编组`);
-    const typeCell=E('div','cell type-cell');typeCell.append(E('div','departure-order',row.id.endsWith('first')?'先発  FIRST':'次発  NEXT'));const badge=E('div','type-badge');badge.dataset.type=row.type;const type=E('div','type-text led',row.type);type.dataset.fit='type';badge.append(type,E('div','type-en',D.typeEnglish[row.type]||''));typeCell.append(badge);
-    const train=E('div','cell train-cell'),heading=E('div','train-heading');if(v.special.emphasis==='green'&&marks.features.includes('green'))heading.append(U.feature('green',true));const name=E('div','train-name led',marks.name+(row.number?' '+row.number:''));name.dataset.fit='name';name.title=name.textContent;const arrival=E('button','announcement-hit');arrival.type='button';arrival.title='点击播报这班到站';arrival.setAttribute('aria-label','播报到站：'+name.textContent);arrival.append(name);arrival.addEventListener('click',()=>A.request(row));heading.append(arrival);train.append(heading);const strip=U.strip(row,v,marks);if(strip)train.append(strip);const meta=E('div','train-meta'),note=E('div','train-note');note.append(E('span','seat-text',seatNote));const series=E('span','series-text',(seatNote?' · ':'')+v.series);note.append(series);meta.append(code(line),note);train.append(meta,E('div','train-en',marks.en+(row.number?' '+row.number.replace(/(?:号|列車)$/, ''):'')));
+    const typeCell=E('div','cell type-cell');const orderEl=E('div','departure-order',row.id.endsWith('first')?'先発 FIRST':'次発 NEXT');orderEl.dataset.order=row.id.endsWith('first')?'first':'next';typeCell.append(orderEl);const badge=E('div','type-badge');badge.dataset.type=row.type;const type=E('div','type-text led',row.type);type.dataset.fit='type';badge.append(type,E('div','type-en',D.typeEnglish[row.type]||''));typeCell.append(badge);
+    const train=E('div','cell train-cell'),heading=E('div','train-heading');if(v.special.emphasis==='green'&&marks.features.includes('green'))heading.append(U.feature('green',true));const dOv=readDispatchLabels()[row.id+'|'+v.id];const displayName=dOv?.name||marks.name,displayEn=dOv?.en||marks.en,displaySeries=dOv?.series||v.series;const name=E('div','train-name led',displayName+(row.number&&!dOv?.name?' '+row.number:''));name.dataset.fit='name';name.title=name.textContent;const arrival=E('button','announcement-hit');arrival.type='button';arrival.title='点击播报这班到站';arrival.setAttribute('aria-label','播报到站：'+name.textContent);arrival.append(name);arrival.addEventListener('click',()=>A.request(row));heading.append(arrival);train.append(heading);const strip=U.strip(row,v,marks);if(strip)train.append(strip);const meta=E('div','train-meta'),note=E('div','train-note');note.append(E('span','seat-text',seatNote));const series=E('span','series-text',(seatNote?' · ':'')+displaySeries);note.append(series);meta.append(code(line),note);train.append(meta,E('div','train-en',displayEn+(row.number&&!dOv?.en?' '+row.number.replace(/(?:号|列車)$/, ''):'')));
     const timeCell=E('div','cell time-cell'),time=E('time','departure-time led',row.time);time.dataset.fit='time';timeCell.append(time);
     const destination=E('div','cell destination-cell'),jp=E('div','destination-jp led',row.destination);jp.dataset.fit='destination';jp.title=row.destination;destination.append(jp,E('div','destination-en',row.destinationEn));
     const carsCell=E('div','cell cars-cell'),carNumber=E('div','cars-number led',String(cars));carNumber.append(E('small','','両'));carsCell.append(carNumber,E('div','cars-en en','Cars'));
@@ -77,6 +117,7 @@
   window.RAIL_SETTINGS_BACKUP.bind({getState:()=>state,apply:next=>{A.stop(true);state=next;changed();renderEditor();persist();}});
   T.bindSettings(()=>state,changed);A.bind(()=>state,()=>{save();},toast);
   $('#apply-timetable').addEventListener('click',()=>{state.rows.forEach(r=>{TT.apply(r);TT.remember(r,state);});changed();renderEditor();toast('已套用四行参考班次，特殊运行日请查看各行说明');});
-  function clock(){const t=new Date();$('#clock').textContent=String((t.getUTCHours()+9)%24).padStart(2,'0')+':'+String(t.getUTCMinutes()).padStart(2,'0');T.render(state,t);}clock();setInterval(clock,15000);
+  function clock(){const t=new Date();const hh=String((t.getUTCHours()+9)%24).padStart(2,'0'),mm=String(t.getUTCMinutes()).padStart(2,'0'),ss=String(t.getUTCSeconds()).padStart(2,'0');$('#clock').textContent=hh+':'+mm+':'+ss;T.render(state,t);}clock();setInterval(clock,1000);
+  (function handleDispatch(){const params=new URLSearchParams(location.search);const vid=params.get('dispatch');if(!vid||!M.byId.has(vid))return;const p=params.get('platform')==='2'?2:1;const targetId=p===1?'outer-first':'inner-first';const row=state.rows.find(r=>r.id===targetId);if(!row)return;M.applyVehicle(row,vid,state);const n=M.cars(params.get('cars'));if(n!==null)state.formations[vid]=n;const typeOverride=params.get('type');if(typeOverride&&D.types.includes(typeOverride))row.type=typeOverride;const themeOverride=params.get('theme');if(themeOverride&&THEMES.byId.has(themeOverride))state.display.theme=themeOverride;const nameOv=params.get('name'),enOv=params.get('en'),seriesOv=params.get('series');if(nameOv||enOv||seriesOv){saveDispatchLabel(row.id,vid,{name:nameOv||'',en:enOv||'',series:seriesOv||''});if(nameOv&&nameOv.includes('瑞風')){row.destination='下関';row.destinationEn='Shimonoseki (San-in / Sanyo Cruise)';row.seat='全室スイート・展望車';}}else{saveDispatchLabel(row.id,vid,null);}TT.remember(row,state);persist();const label=nameOv||M.byId.get(vid).label;toast(`已派车至 ${p} 站台（${p===1?'外圈 R315':'内圈 R282'}）：${label} · ${M.carsFor(state,vid)}両`);if(history.replaceState)history.replaceState(null,'',location.pathname);})();
   window.addEventListener('resize',scheduleFit);window.addEventListener('pagehide',persist);window.addEventListener('storage',event=>{if(event.key!==KEY||!event.newValue)return;try{state=M.normalize(JSON.parse(event.newValue));render();if(!editor.hidden)renderEditor();}catch(_){}});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(scheduleFit);if(window.ResizeObserver)new ResizeObserver(scheduleFit).observe(board);render();
 })();

@@ -18,6 +18,8 @@
   function carsFor(state,id){return cars(state.formations[id])||byId.get(id).cars;}
   function applyVehicle(row,id,state){const v=byId.get(id);if(!v)return;Object.assign(row,{vehicleId:v.id,type:v.type,number:v.number,destination:v.destinations[0],destinationEn:D.destinations[v.destinations[0]]||'',seat:v.seat,style:'auto',markerMode:'auto',markerFeatures:[],showBrand:true,serviceVariant:'',seatAvailability:'',origin:'',stopsMode:'auto',stopsCustom:'',seatGuideMode:'auto',seatGuideCustom:'',reservationMode:'auto',referenceId:'',referenceDate:''});TT?.selectVehicle(row,state);}
   function scene(name){const s=defaults();const configs={
+    flagship:[['e261-saphir','11:00'],['500-kodama','11:24'],['kintetsu-hinotori','11:00'],['tb-n100','11:30']],
+    kintetsuFleet:[['kintetsu-hinotori','11:00'],['kt50000-shimakaze','11:10'],['kintetsu-8a','11:05'],['kt5820-osaka','11:18']],
     kantoPrivate:[['tb-n100','20:08'],['sb001-laview','20:17'],['od70000-gse','20:11'],['ks-ae','20:24']],
     tokaiPrivate:[['mt1200','20:08'],['sz-a3000','20:17'],['iq2100-kinme','20:11'],['iz7000','20:24']],
     hokkaidoLocal:[['is-kiha40','20:08'],['sp5000','20:17'],['sp-a1200','20:11'],['hd9600','20:24']],

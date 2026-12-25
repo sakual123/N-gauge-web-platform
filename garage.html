@@ -2,42 +2,259 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#121a19">
-  <title>我的车库 · 模型駅</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#0a1018">
+  <title>我的车库与车辆统计 · 模型駅</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="garage.css?v=15">
-  <script defer src="garage-store.js?v=15"></script>
-  <script defer src="collection-store.js?v=17"></script>
-  <script defer src="garage.js?v=17"></script>
+  <link rel="stylesheet" href="app-shell.css?v=19">
+  <link rel="stylesheet" href="garage.css?v=19">
+  <script defer src="garage-store.js?v=20"></script>
+  <script defer src="collection-store.js?v=20"></script>
+  <script defer src="fleet-atlas-data.js?v=20"></script>
+  <script defer src="garage.js?v=20"></script>
 </head>
-<body class="garage-page">
-  <main class="garage">
-    <header class="garage-header">
-      <a href="index.html" class="garage-home">模型駅 <span>返回站台</span></a>
-      <nav class="actions" aria-label="模型收藏"><a href="trades.html">买卖记录</a><a href="nscale-models.html">查找模型品号</a></nav>
-    </header>
-    <section class="garage-intro" aria-labelledby="garage-title">
-      <div>
+<body class="app-page garage-page">
+  <header class="site-header">
+    <a class="site-brand" href="index.html">
+      <span class="brand-mark">JR</span>
+      <span><strong>模型駅</strong><small>N-GAUGE FLEET HUB</small></span>
+    </a>
+    <nav class="site-nav" aria-label="主导航">
+      <a href="index.html">站台屏</a>
+      <a href="garage.html" class="active" aria-current="page">我的车库</a>
+      <a href="map.html">日本线路图</a>
+      <a href="#analytics">车辆统计</a>
+      <a href="trades.html">买卖记录</a>
+      <a href="nscale-models.html">品号目录</a>
+    </nav>
+  </header>
+
+  <main class="app-container garage">
+    <section class="page-hero" aria-labelledby="garage-title">
+      <div class="hero-copy">
+        <p class="hero-eyebrow">N GAUGE · MODEL STATION</p>
         <h1 id="garage-title">我的车库</h1>
-        <p>记录每列模型车的购买与跑车历史。</p>
+        <p class="hero-desc">从 JR 旅客六大分社与大手私铁出发，覆盖日本八大地域、电气制式、轨距体系、编组总长、特色设备、R315/R282 沙盘适配与跑车历史。</p>
       </div>
-      <button type="button" class="primary" id="add-train">添加列车</button>
+      <div class="hero-actions">
+        <a href="map.html" class="btn-outline">打开日本线路地图 ↗</a>
+        <button type="button" class="primary" id="add-train">＋ 添加列车</button>
+      </div>
     </section>
-    <dl class="garage-stats">
-      <div><dt>收藏列车</dt><dd id="train-count">0</dd></div>
-      <div><dt>累计跑车</dt><dd id="run-count">0</dd></div>
-      <div><dt>最近跑车</dt><dd id="last-run">暂无记录</dd></div>
-    </dl>
-    <noscript><p>请启用 JavaScript 来查看和编辑车库。</p></noscript>
+
+    <!-- 8-Card Executive Telemetry KPI Strip -->
+    <section class="kpi-strip" aria-label="核心统计指标">
+      <div class="kpi-card">
+        <span class="kpi-label">收藏编组</span>
+        <strong class="kpi-value" id="train-count">0 组</strong>
+        <small class="kpi-sub" id="box-count">0 个书盒</small>
+      </div>
+      <div class="kpi-card accent-green">
+        <span class="kpi-label">总车厢节数</span>
+        <strong class="kpi-value" id="car-count">0 节</strong>
+        <small class="kpi-sub" id="car-sub">按盒面标示计</small>
+      </div>
+      <div class="kpi-card accent-blue">
+        <span class="kpi-label">JR 6分社制霸</span>
+        <strong class="kpi-value" id="jr-coverage">0 / 6 社</strong>
+        <small class="kpi-sub" id="jr-cars-sub">JR 集团合计 0 节</small>
+      </div>
+      <div class="kpi-card accent-red">
+        <span class="kpi-label">私铁覆盖</span>
+        <strong class="kpi-value" id="private-coverage">0 社</strong>
+        <small class="kpi-sub" id="private-cars-sub">私铁合计 0 节</small>
+      </div>
+      <div class="kpi-card accent-amber">
+        <span class="kpi-label">日本地域制霸</span>
+        <strong class="kpi-value" id="region-coverage">0 / 8 地域</strong>
+        <small class="kpi-sub" id="route-sub"><a href="map.html">0 条线路 →</a></small>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">1:150 编组总长</span>
+        <strong class="kpi-value" id="scale-length">0.0 m</strong>
+        <small class="kpi-sub" id="proto-length">实车等效 0.00 km</small>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">编组长度概览</span>
+        <strong class="kpi-value" id="avg-cars">0.0 両</strong>
+        <small class="kpi-sub" id="minmax-cars">最长 0 両 · 最短 0 両</small>
+      </div>
+      <div class="kpi-card">
+        <span class="kpi-label">跑车与购车记录</span>
+        <strong class="kpi-value kpi-small" id="run-count">0 次</strong>
+        <small class="kpi-sub" id="spend-summary">最近：<span id="last-run">暂无记录</span></small>
+      </div>
+    </section>
+
+    <noscript><p class="empty">请启用 JavaScript 来查看和编辑车库。</p></noscript>
     <p id="garage-status" role="status" aria-live="polite"></p>
-    <section aria-label="收藏列车">
-      <label class="garage-search" for="train-search" id="search-field" hidden>
-        <span>查找收藏</span>
-        <input id="train-search" type="search" placeholder="车名、品号或备注" autocomplete="off">
-      </label>
-      <div id="train-list"></div>
+
+    <!-- Comprehensive Fleet Analytics Dashboard -->
+    <section class="analytics-section" id="analytics" aria-labelledby="analytics-heading">
+      <div class="section-head">
+        <div>
+          <h2 id="analytics-heading">车辆统计全景看板</h2>
+          <p>按 JR 六大旅客分社 → 大手私铁 → 日本八大地域 → 厂商与技术规格逐层展开，点击任意分社/厂商卡片即可筛选车库。</p>
+        </div>
+        <div class="metric-toggle" role="group" aria-label="统计维度切换">
+          <button type="button" data-metric="cars" class="active">按车厢节数</button>
+          <button type="button" data-metric="sets">按编组套装</button>
+        </div>
+      </div>
+
+      <!-- Module 1: JR 6 Divisions + Private Railways Full Matrix -->
+      <article class="panel-card full-span">
+        <div class="panel-head">
+          <h3>JR 旅客六大分社 &amp; 私铁全制霸统计</h3>
+          <span class="panel-badge" id="jr-vs-private-badge">JR 集团 vs 大手私铁</span>
+        </div>
+        <div id="jr-private-ratio" class="ratio-bar-wrap"></div>
+        <div class="sub-section-label">JR 旅客 6 社全图谱（由北向南 · 点击在库分社筛选车库）</div>
+        <div id="jr-six-grid" class="jr-six-grid"></div>
+        <div class="sub-section-label">大手私铁 &amp; 地方铁道覆盖</div>
+        <div id="private-rail-grid" class="private-grid"></div>
+      </article>
+
+      <!-- Module 2: Japan 8 Geographical Regions Matrix -->
+      <article class="panel-card full-span">
+        <div class="panel-head">
+          <h3>日本八大地域运行范围制霸</h3>
+          <span class="panel-badge" id="regions-badge">按列车实际跨区运行统计</span>
+        </div>
+        <div id="japan-regions-grid" class="regions-eight-grid"></div>
+      </article>
+
+      <!-- Modules 3-8: 2-Column Deep Technical & Model Analytics Grid -->
+      <div class="analytics-grid">
+        <!-- Module 3: Manufacturer Donut + Model Grade & Completeness -->
+        <article class="panel-card">
+          <div class="panel-head">
+            <h3>模型厂商占比 &amp; 套装规格档次</h3>
+            <span class="panel-badge">厂商 · 档次 · 完整度</span>
+          </div>
+          <div id="maker-chart" class="donut-layout"></div>
+          <div class="sub-divider"></div>
+          <div id="grade-completeness" class="mini-stat-grid"></div>
+        </article>
+
+        <!-- Module 4: Train Category & Formation Length Histogram -->
+        <article class="panel-card">
+          <div class="panel-head">
+            <h3>车种等级 &amp; 编组长度分布</h3>
+            <span class="panel-badge">车种 · 编组长短结构</span>
+          </div>
+          <div id="category-chart" class="bar-chart"></div>
+          <div class="sub-divider"></div>
+          <div id="length-histogram" class="length-hist"></div>
+        </article>
+
+        <!-- Module 5: Propulsion, Gauge, Service Status -->
+        <article class="panel-card">
+          <div class="panel-head">
+            <h3>实车技术规格深层统计</h3>
+            <span class="panel-badge">电气制式 · 轨距 · 服役状态</span>
+          </div>
+          <div id="tech-specs-stats" class="tech-stack"></div>
+        </article>
+
+        <!-- Module 6: Onboard Amenities & Curated Theme Collections -->
+        <article class="panel-card">
+          <div class="panel-head">
+            <h3>特色座席设备 &amp; 专题收藏进度</h3>
+            <span class="panel-badge">设备亮点 · 踊り子 / 近铁专题</span>
+          </div>
+          <div id="amenities-grid" class="amenities-grid"></div>
+          <div class="sub-divider"></div>
+          <div id="collection-trackers" class="tracker-stack"></div>
+        </article>
+
+        <!-- Module 7: Desktop Layout Compatibility & Addon Basic Box Check -->
+        <article class="panel-card">
+          <div class="panel-head">
+            <h3>桌面沙盘适配 &amp; 增结合盒核对</h3>
+            <span class="panel-badge">1151×655mm · R315 / R282</span>
+          </div>
+          <div id="layout-compat" class="compat-grid"></div>
+          <div class="addon-box" id="addon-toggles"></div>
+        </article>
+
+        <!-- Module 8: Full Operator Breakdown Table -->
+        <article class="panel-card">
+          <div class="panel-head">
+            <h3>全分社统计明细表</h3>
+            <span class="panel-badge">横向数量・节数・长度核对</span>
+          </div>
+          <div class="stat-table-wrap">
+            <table class="stat-table">
+              <thead>
+                <tr>
+                  <th>铁路公司</th>
+                  <th>分类</th>
+                  <th>编组</th>
+                  <th>书盒</th>
+                  <th>节数</th>
+                  <th>占比</th>
+                  <th>1:150 长度</th>
+                </tr>
+              </thead>
+              <tbody id="company-table-body"></tbody>
+            </table>
+          </div>
+        </article>
+      </div>
+
+      <!-- Module 9: Full Visual Livery Formation Wall -->
+      <article class="panel-card formation-wall-card">
+        <div class="panel-head">
+          <h3>车库编组涂装全景墙</h3>
+          <span class="panel-badge">点击编组查看车辆详情</span>
+        </div>
+        <div id="formation-wall" class="formation-wall"></div>
+      </article>
     </section>
+
+    <!-- Interactive Fleet Inventory -->
+    <section class="inventory-section" aria-label="收藏列车清单">
+      <div class="section-head">
+        <div>
+          <h2>车库车辆清单</h2>
+          <p id="inventory-count">全部在库编组</p>
+        </div>
+        <button type="button" class="btn-subtle" id="reset-filters" hidden>清空筛选</button>
+      </div>
+
+      <div class="inventory-controls" id="search-field" hidden>
+        <label class="ctrl-search">
+          <span>搜索车辆</span>
+          <input id="train-search" type="search" placeholder="车名、品号、公司、线路或备注" autocomplete="off">
+        </label>
+        <label>
+          <span>铁路公司</span>
+          <select id="filter-company"><option value="">全部公司</option></select>
+        </label>
+        <label>
+          <span>模型厂商</span>
+          <select id="filter-maker"><option value="">全部厂商</option></select>
+        </label>
+        <label>
+          <span>车种等级</span>
+          <select id="filter-category"><option value="">全部车种</option></select>
+        </label>
+        <label>
+          <span>排序方式</span>
+          <select id="sort-trains">
+            <option value="shelf">车名排序</option>
+            <option value="cars-desc">车厢节数（多→少）</option>
+            <option value="company">铁路公司分组</option>
+            <option value="runs-desc">跑车次数（多→少）</option>
+            <option value="date-desc">购买日期（新→旧）</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="train-list" class="train-grid"></div>
+    </section>
+
     <footer class="garage-footer">
       <p id="garage-storage">可导出备份，换设备时再导入。</p>
       <div class="actions">
@@ -47,32 +264,39 @@
       </div>
     </footer>
   </main>
+
   <dialog id="train-dialog" aria-labelledby="train-form-title">
     <form id="train-form">
       <h2 id="train-form-title">添加列车</h2>
-      <label>车名<input name="name" required maxlength="100" placeholder="例如 KATO 789系 超级白鸟" autofocus></label>
-      <label>品号（选填）<input name="sku" maxlength="60" placeholder="例如 10-1237"></label>
+      <label>车名<input name="name" required maxlength="100" placeholder="例如 TOMIX 185系 踊り子 基本A 5両" autofocus></label>
+      <div class="form-grid">
+        <label>品号（选填）<input name="sku" maxlength="60" placeholder="例如 98566"></label>
+        <label>自定义车厢节数（选填）<input name="customCars" type="number" inputmode="numeric" min="1" max="30" step="1" placeholder="自动识别"></label>
+      </div>
+      <label>车辆原型（关联编组、线路与派车）<select name="modelId" id="model-template"><option value="">按品号和车名自动匹配</option></select></label>
       <label>购买日期（选填）<input name="purchaseDate" type="date"></label>
       <div class="form-grid">
         <label>购买价格（选填）<input name="price" type="number" inputmode="decimal" min="0" max="999999999.99" step="0.01" placeholder="0.00"></label>
         <label>币种<select name="currency"><option value="CNY">人民币 CNY</option><option value="JPY">日元 JPY</option><option value="HKD">港币 HKD</option><option value="USD">美元 USD</option><option value="TWD">新台币 TWD</option><option value="EUR">欧元 EUR</option></select></label>
       </div>
-      <label>购车备注（选填）<textarea name="note" maxlength="500" rows="2" placeholder="商家、车况或编组"></textarea></label>
+      <label>购车备注（选填）<textarea name="note" maxlength="500" rows="2" placeholder="商家、车况、合盒或编组说明"></textarea></label>
       <p class="form-status" role="alert"></p>
       <div class="actions"><button type="button" data-cancel>取消</button><button type="submit" class="primary">保存列车</button></div>
     </form>
   </dialog>
+
   <dialog id="run-dialog" aria-labelledby="run-form-title">
     <form id="run-form">
       <h2 id="run-form-title">记录跑车</h2>
       <p id="run-train-name"></p>
       <label>跑车日期与时间<input name="startedAt" type="datetime-local" required autofocus></label>
       <label>跑了多久（分钟，选填）<input name="minutes" type="number" inputmode="numeric" min="1" max="10080" step="1" placeholder="例如 30"></label>
-      <label>本次备注（选填）<textarea name="note" maxlength="500" rows="2" placeholder="轨道、编组或运行情况"></textarea></label>
+      <label>本次备注（选填）<textarea name="note" maxlength="500" rows="2" placeholder="外圈 R315 / 内圈 R282、编组或运行状态"></textarea></label>
       <p class="form-status" role="alert"></p>
       <div class="actions"><button type="button" data-cancel>取消</button><button type="submit" class="primary">保存跑车记录</button></div>
     </form>
   </dialog>
+
   <dialog id="import-dialog" aria-labelledby="import-title">
     <form id="import-form">
       <h2 id="import-title">导入车库备份</h2>
