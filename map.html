@@ -7,12 +7,13 @@
   <title>日本铁路线路图 · 模型駅</title>
   <link rel="icon" href="icon.svg" type="image/svg+xml">
 
-  <link rel="stylesheet" href="map.css?v=20">
+  <link rel="stylesheet" href="map.css?v=21">
   <script defer src="japan-geo.js?v=20"></script>
   <script defer src="garage-store.js?v=20"></script>
   <script defer src="collection-store.js?v=20"></script>
   <script defer src="fleet-atlas-data.js?v=20"></script>
-  <script defer src="map.js?v=20"></script>
+  <script defer src="rail-geometry.js?v=21"></script>
+  <script defer src="map.js?v=21"></script>
 </head>
 <body class="app-page map-page">
   <header class="site-header">
@@ -57,9 +58,10 @@
           <button type="button" id="zoom-reset" title="重置视图" aria-label="重置视图">↺</button>
         </div>
 
+        <div class="inset-layer" id="insets"></div>
         <nav id="line-index" aria-label="按线路查看车库"></nav>
         <div class="map-key" aria-hidden="true">
-          <span><i></i>主要站</span><span><i></i>沿线站</span>
+          <span><i></i>交会站</span><span><i></i>沿线站</span><span class="network-key">铁路网</span>
         </div>
         <div class="map-scale" aria-hidden="true"><span id="scale-value"></span></div>
         <div class="map-tooltip" id="map-tooltip" hidden></div>
@@ -77,6 +79,8 @@
       </div>
       <input id="route-search" type="search" placeholder="搜索车名、车站、线路或品号" aria-label="搜索车名、车站、线路或品号">
       <div class="roster-list" id="roster-list"></div>
+      <footer class="map-credit">沿线代表站仅示意线路走向，非各班次停站表。<br>
+        线路据 <a href="https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html" target="_blank" rel="noopener">国土交通省・国土数値情報（鉄道 2024）</a> 简化、拼接及标注 · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>。底图 Natural Earth。</footer>
     </aside>
   </main>
 </body>

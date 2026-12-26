@@ -188,3 +188,98 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 
 .sample-toggle { display: flex; align-items: center; gap: 6px; margin: 0 20px 12px; color: var(--accent); cursor: pointer; }
 .sample-toggle input { width: 17px; height: 17px; margin: 0; accent-color: var(--accent); }
+
+/* Cartography */
+.map-viewport { container-type: size; background: #daeef2; }
+.graticule { opacity:.34; }
+.pref-path { fill: #fcfbf1; stroke:#b4c4b9; stroke-width:.8; }
+.rail-network { fill:none; stroke:#809894; opacity:.44; stroke-width:.68; vector-effect:non-scaling-stroke; pointer-events:none; stroke-linejoin:round; }
+.regional .rail-network { stroke-width:1; opacity:.46; }
+.close .rail-network { stroke-width:1.45; stroke-dasharray:4 1; }
+.locality { pointer-events:none; display:none; text-anchor:middle; fill:#889987; letter-spacing:.15em; font-weight:600; }
+.regional .locality { display:block; }
+.station-label.reading { fill:#3d5563; font: 500 10px Arial,sans-serif; }
+.route-group.dimmed { opacity:.17; }
+.route-group .route-line { stroke-width:3; }
+.regional .route-line { stroke-width:3.6; }
+.route-group.active .route-line { stroke-width:4.5; }
+.station-node.dimmed { opacity:.22; }
+.map-key { gap:10px; background:#f8fcfae6; padding:4px 8px; border-radius:4px; }
+.map-key span:first-child i { box-shadow:inset 0 0 0 1.5px white; background:var(--ink); }
+.map-key .network-key::before { content:"";width:16px;border-top:1px solid #829790; }
+.map-credit { padding:18px 20px; color:var(--muted); font-size:11px; line-height:1.7; }
+.map-credit a { text-decoration:underline; text-underline-offset:2px; }
+.map-tooltip { z-index:2; }
+.region-presets { max-width:calc(100% - 140px); }
+.roster-route span { display:inline-flex; align-items:center; gap:6px; }
+.roster-route span::before { content:""; width:20px; height:4px; background:var(--route); }
+.station-links { margin-top:14px; padding-left:10px; border-left:4px solid var(--line-color); }
+.station-links button { padding:5px 10px 4px 0; color:var(--accent); font-size:13px; }
+.station-links button:first-child { font-weight:650; color:var(--ink); display:block; font-size:14px; }
+.station-links button:hover:not(:disabled) { text-decoration:underline; }
+.station-links button:disabled { opacity:.55; cursor:default; }
+#line-index { left:16px; top:79px; display:grid; padding:7px 12px; background:#fffef8ef; border:1px solid #bbcec9; border-radius:5px; }
+#line-index:not(:has(button:not([hidden]))) { display:none; }
+.inset { position:absolute; width:clamp(183px,25cqw,260px); color:var(--ink); background:#fbfdf9f7; border:1px solid #a0bdb9; box-shadow:0 2px 4px #34595b11; }
+.inset:hover { border-color:#007752; }
+.inset strong { display:flex; align-items:center; padding:6px 10px; gap:7px; font-size:14px; border-bottom:1px solid #c6d9d2; }
+.inset small { font:600 10px Arial,sans-serif; letter-spacing:.12em; color:#60797d; }
+.inset span { font-size:11px; margin-left:auto; color:var(--accent); font-weight:500; }
+.inset svg { display:block; width:100%; margin:6px 0; }
+.inset path { stroke-width:4; fill:none; stroke-linejoin:round; stroke-linecap:round; }
+.inset circle { stroke:var(--ink); stroke-width:1.7; fill:white; }
+.inset text { fill:currentColor; font-weight:600; font-size:12px; }
+.inset.kansai { left:16px; top:82px; }
+.inset.kanto { right:16px; bottom:25%; }
+@container (max-width: 680px) or (max-height:450px) or (max-aspect-ratio: 6/5) {
+ .inset-layer, #line-index { display:none; }
+}
+@container (max-width:540px) {
+ .map-key { font-size:10px; left:7px; bottom:6px; gap:6px; }
+ .map-key .network-key { display:none; }
+ .region-presets { max-width:calc(100% - 110px); }
+ .map-scale { bottom:8px; }
+}
+
+/* Route plates and transfer marks */
+#diagram-panel { background:#f8fbf8; }
+#diagram-panel header { padding:16px 105px 14px 0; }
+#diagram-panel header strong { font-size:19px; }
+#diagram-panel header p { font-size:12px; color:var(--muted); margin-top:3px; }
+#diagram-panel section { padding:15px 0 12px; border-top:3px solid var(--line-color); border-bottom:none; }
+#diagram-panel section>div:first-child { display:flex; flex-wrap:wrap; align-items:baseline; gap:3px 12px; }
+#diagram-panel small { margin:0; }
+.diagram-heading { color:#173948; }
+#diagram-panel .stop-list { margin:0 0 5px; padding:12px 0 8px; align-items:stretch; overscroll-behavior-inline:contain; }
+#diagram-panel .stop-list button { display:flex; flex-direction:column; align-items:center; padding:32px 0 6px; flex:1 0 48px; min-width:48px; }
+#diagram-panel .stop-list button::before { top:11px; height:7px; }
+#diagram-panel .stop-list button::after { top:7px; border-color:var(--line-color); }
+#diagram-panel .stop-list button.hub::after { top:4px; left:calc(50% - 10.5px); width:15px; height:15px; border-color:#203744; }
+#diagram-panel .stop-list button:hover { background:#e4efec; }
+#diagram-panel .stop-list b { writing-mode:vertical-rl; letter-spacing:.08em; font-weight:500; }
+#diagram-panel .stop-list .main-stop b, #diagram-panel .stop-list .hub b { font-weight:750; }
+.stop-list button i { display:flex; gap:2px; position:absolute; left:50%; transform:translateX(-50%); top:2px; }
+.stop-list button i em { display:block; width:10px; height:4px; }
+#diagram-panel .stop-list button span { margin-top:7px; writing-mode:vertical-rl; color:#52717a; font:11px Arial,sans-serif; }
+.branch-note { font-size:12px; color:var(--muted); padding:6px 0 0 8px; border-left:3px solid var(--line-color); }
+#diagram-panel .branch-note + .stop-list { max-width:340px; }
+.dossier-panel .stop-list { max-height:236px; display:block; overflow:auto; margin-bottom:8px; }
+.dossier-panel .stop-list button { width:100%; padding:6px 2px 6px 23px; display:flex; align-items:center; gap:6px; text-align:left; }
+.dossier-panel .stop-list button::before { top:0; height:100%; width:4px; left:6px; }
+.dossier-panel .stop-list button::after { left:2.5px; top:calc(50% - 5.5px); }
+.dossier-panel .stop-list button:first-child::before { top:50%; height:50%; }
+.dossier-panel .stop-list button:last-child::before { height:50%; }
+.dossier-panel .stop-list button.hub::after { border-color:#243e47; }
+.dossier-panel .stop-list button i { position:static; margin-left:auto; transform:none; }
+.dossier-panel .stop-list button span { font-size:11px; color:var(--muted); white-space:normal; overflow-wrap:anywhere; }
+.dossier-panel .stop-list button:hover { background:#e9f3ef; }
+.route-underlay path { fill:none; vector-effect:non-scaling-stroke; stroke-linecap:round; stroke-linejoin:round; pointer-events:none; }
+.regional .route-group.active .route-line { stroke-width:3.7px; }
+.regional .route-group.active:only-of-type .route-line { stroke-width:4px; }
+
+.locality .bay-label { fill:#5c8694; font-weight:500; }
+#line-index[data-focus=kansai] { top:auto; bottom:54px; }
+#line-index[data-focus=kansai] button { font-size:12px; padding:4px 0; gap:6px; }
+@container (max-height:610px) {
+ #line-index[data-focus=kansai] { bottom:45px; }
+}
