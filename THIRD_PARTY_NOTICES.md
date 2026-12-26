@@ -26,3 +26,5 @@ Manufacturer names, product numbers and model identities are referenced for iden
 ## Map geometry
 
 The simplified prefecture boundaries in `dist/japan-geo.js` are derived from [Natural Earth, Admin 1, 1:10m](https://www.naturalearthdata.com/) (public domain).
+
+The linework, selected station coordinates and railway reference layer in `dist/rail-geometry.js` are adapted from [国土交通省 国土数値情報（鉄道データ）2024年度, N02-24](https://nlftp.mlit.go.jp/ksj/gml/datalist/KsjTmplt-N02-2024.html) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Changes include joining rail sections between selected stations, simplifying geometry, adding labels and arranging representative routes and branches. The diagrammatic spacing, historical train associations and model routes are editorial illustrations, not official stopping patterns or live railway data.
